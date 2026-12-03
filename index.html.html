@@ -1,0 +1,2845 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="İlayora — Şölin teli ile elde hazırlanan naif el yapımı şölin çiçek, buket ve hediyelik aranjmanlar. 700 TL - 2.000 TL aralığı ve 1.000 TL üzeri kargo bedava." />
+  <meta name="keywords" content="ilayora, şölin, şölin çiçek, şölin teli çiçek, el yapımı çiçek, şölin buket" />
+  <meta property="og:title" content="İlayora — El Yapımı Şölin Teli Çiçek" />
+  <meta property="og:description" content="Şölin teli ile elde hazırlanan İlayora şölin çiçek tasarımları. Sipariş ver, anında bildirim al." />
+  <meta property="og:type" content="website" />
+  <title>İlayora — El Yapımı Şölin Teli Çiçek</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            cream: 'var(--bg-cream, #FFF7F9)',
+            surface: 'var(--bg-surface, #FDECF1)',
+            cardBg: 'var(--bg-card, #F5DCE3)',
+            sage: 'var(--color-primary, #C96A85)',
+            sageDark: 'var(--color-primary-dark, #A84F69)',
+            rose: 'var(--color-secondary, #E38FA7)',
+            terracotta: 'var(--color-accent, #7D8F69)',
+            charcoal: 'var(--color-text, #2D1F24)',
+            muted: 'var(--color-muted, #6E545E)',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --bg-cream: #FFF7F9;
+      --bg-surface: #FDECF1;
+      --bg-card: #F5DCE3;
+      --color-primary: #C96A85;
+      --color-primary-dark: #A84F69;
+      --color-secondary: #E38FA7;
+      --color-accent: #7D8F69;
+      --color-text: #2D1F24;
+      --color-muted: #6E545E;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-cream);
+      color: var(--color-text);
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      overflow-x: hidden;
+    }
+
+    .soft-card {
+      background-color: var(--bg-card);
+      border: 1px solid rgba(45, 31, 36, 0.09);
+      box-shadow: 0 12px 30px -16px rgba(45, 31, 36, 0.14);
+    }
+
+    html.dark .soft-card {
+      border: 1px solid rgba(244, 230, 234, 0.1);
+      box-shadow: 0 14px 32px -18px rgba(0, 0, 0, 0.55);
+    }
+
+    .btn-primary {
+      background-color: var(--color-primary);
+      color: #ffffff;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--color-primary-dark);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-leaf {
+      background-color: var(--color-accent);
+      color: #ffffff;
+      transition: filter 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-leaf:hover {
+      filter: brightness(0.94);
+    }
+
+    .btn-leaf:active {
+      transform: scale(0.98);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .animate-fade-in {
+      animation: fadeIn 0.28s ease forwards;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-surface);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(168, 79, 105, 0.35);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-sage/25 selection:text-charcoal">
+  <div id="app" class="min-h-screen flex flex-col"></div>
+
+  <script>
+    const STORAGE_KEY = 'ilayora_solin_store_v7';
+
+    const LIGHT_PALETTES = [
+      {
+        id: 'soft-blush-leaf',
+        name: 'Naif Pudra Pembe & Yaprak',
+        desc: 'Göz yormayan #FFF7F9 / #FDECF1 zemin, gül pembesi vurgu ve doğal yaprak yeşili',
+        colors: {
+          bgCream: '#FFF7F9',
+          bgSurface: '#FDECF1',
+          bgCard: '#F5DCE3',
+          primary: '#C96A85',
+          primaryDark: '#A84F69',
+          secondary: '#E38FA7',
+          accent: '#7D8F69',
+          text: '#2D1F24',
+          muted: '#6E545E'
+        }
+      },
+      {
+        id: 'peach-blossom',
+        name: 'Şeftali & Gül Kurusu',
+        desc: 'Sıcak şeftali-pembe zemin, yumuşak gül tonları ve zeytin yaprağı vurgusu',
+        colors: {
+          bgCream: '#FFF8F5',
+          bgSurface: '#FDEEE9',
+          bgCard: '#F7E0D9',
+          primary: '#C46D7E',
+          primaryDark: '#A35262',
+          secondary: '#E7A397',
+          accent: '#768B66',
+          text: '#2E2023',
+          muted: '#6F565B'
+        }
+      },
+      {
+        id: 'lilac-rose-mist',
+        name: 'Yumuşak Leylak & Pembe Sis',
+        desc: 'Hafif pembe-leylak kırığı zemin, kadifemsi gül ve yaprak yeşili dokunuşu',
+        colors: {
+          bgCream: '#FDF7FB',
+          bgSurface: '#F9ECF5',
+          bgCard: '#F0DCEB',
+          primary: '#B86488',
+          primaryDark: '#964A6B',
+          secondary: '#DC98B6',
+          accent: '#758A74',
+          text: '#2B1E28',
+          muted: '#6A5464'
+        }
+      }
+    ];
+
+    const DARK_PALETTES = [
+      {
+        id: 'cherry-charcoal-rose',
+        name: 'Derin Vişne-Kömür & Gül',
+        desc: 'Göz yormayan #161114 / #21181D koyu yüzeyler, #F4E6EA metin ve #E089A2 gül vurgusu',
+        colors: {
+          bgCream: '#161114',
+          bgSurface: '#21181D',
+          bgCard: '#2B1F26',
+          primary: '#E089A2',
+          primaryDark: '#C96E88',
+          secondary: '#F0A8BE',
+          accent: '#8FA67E',
+          text: '#F4E6EA',
+          muted: '#C6B0B7'
+        }
+      },
+      {
+        id: 'velvet-plum-night',
+        name: 'Kadife Mürdüm Gece',
+        desc: 'Sakin koyu mürdüm-kömür zemin, yumuşak pembe ve yaprak yeşili detaylar',
+        colors: {
+          bgCream: '#141013',
+          bgSurface: '#1F171C',
+          bgCard: '#291E25',
+          primary: '#D97F9A',
+          primaryDark: '#BC647F',
+          secondary: '#E8A3B8',
+          accent: '#869C76',
+          text: '#F4E6EA',
+          muted: '#BFA9B1'
+        }
+      }
+    ];
+
+    const PRESET_PALETTES = [...LIGHT_PALETTES, ...DARK_PALETTES];
+
+    function createIlayoraHdLogoDataUrl() {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+        <defs>
+          <radialGradient id="logoDiscBg" cx="50%" cy="46%" r="54%">
+            <stop offset="0%" stop-color="#FFF4F5"/>
+            <stop offset="72%" stop-color="#FDE8EA"/>
+            <stop offset="100%" stop-color="#F7D6DB"/>
+          </radialGradient>
+          <linearGradient id="roseRibbonGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#E68A9F"/>
+            <stop offset="55%" stop-color="#C95E79"/>
+            <stop offset="100%" stop-color="#A5435D"/>
+          </linearGradient>
+          <linearGradient id="scriptRoseGrad" x1="0" y1="0" x2="1" y2="0.4">
+            <stop offset="0%" stop-color="#D46682"/>
+            <stop offset="50%" stop-color="#BE526E"/>
+            <stop offset="100%" stop-color="#A6415C"/>
+          </linearGradient>
+          <linearGradient id="peachTulipGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#FFE3C6"/>
+            <stop offset="100%" stop-color="#F3B892"/>
+          </linearGradient>
+          <filter id="softEmbroideryShadow" x="-10%" y="-10%" width="120%" height="120%">
+            <feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#7D3247" flood-opacity="0.16"/>
+          </filter>
+          <clipPath id="circleClip">
+            <circle cx="512" cy="512" r="494"/>
+          </clipPath>
+        </defs>
+        <g clip-path="url(#circleClip)">
+          <circle cx="512" cy="512" r="496" fill="url(#logoDiscBg)"/>
+          <circle cx="512" cy="512" r="466" fill="none" stroke="#DF879D" stroke-width="6" stroke-dasharray="28 10" opacity="0.85"/>
+          <circle cx="512" cy="512" r="422" fill="none" stroke="#DF879D" stroke-width="4" stroke-dasharray="14 14" opacity="0.65"/>
+          <g transform="translate(512, 168)" filter="url(#softEmbroideryShadow)">
+            <path d="M-24 -10 C-95 -75, -215 -58, -192 14 C-172 68, -76 42, -24 6 Z" fill="url(#roseRibbonGrad)" stroke="#9A3B54" stroke-width="4"/>
+            <path d="M24 -10 C95 -75, 215 -58, 192 14 C172 68, 76 42, 24 6 Z" fill="url(#roseRibbonGrad)" stroke="#9A3B54" stroke-width="4"/>
+            <path d="M-64 18 C-128 58, -172 106, -152 132 C-132 156, -86 106, -42 36 Z" fill="url(#roseRibbonGrad)" stroke="#9A3B54" stroke-width="4"/>
+            <path d="M64 18 C128 58, 172 106, 152 132 C132 156, 86 106, 42 36 Z" fill="url(#roseRibbonGrad)" stroke="#9A3B54" stroke-width="4"/>
+            <rect x="-28" y="-26" width="56" height="58" rx="16" fill="#C45672" stroke="#9A3B54" stroke-width="4"/>
+          </g>
+          <path d="M512 292 C494 274, 474 288, 484 308 C492 322, 512 334, 512 334 C512 334, 532 322, 540 308 C550 288, 530 274, 512 292 Z" fill="#C95E79"/>
+          <g transform="translate(512, 384)" filter="url(#softEmbroideryShadow)">
+            <path d="M-12 -4 C-48 -36, -108 -26, -96 10 C-84 36, -38 22, -12 4 Z" fill="url(#roseRibbonGrad)" stroke="#9A3B54" stroke-width="3.5"/>
+            <path d="M12 -4 C48 -36, 108 -26, 96 10 C84 36, 38 22, 12 4 Z" fill="url(#roseRibbonGrad)" stroke="#9A3B54" stroke-width="3.5"/>
+            <path d="M-28 10 L-62 56 L-36 62 L-14 22 Z" fill="url(#roseRibbonGrad)" stroke="#9A3B54" stroke-width="3"/>
+            <path d="M28 10 L62 56 L36 62 L14 22 Z" fill="url(#roseRibbonGrad)" stroke="#9A3B54" stroke-width="3"/>
+            <rect x="-15" y="-14" width="30" height="32" rx="9" fill="#C45672" stroke="#9A3B54" stroke-width="3.5"/>
+          </g>
+          <g transform="translate(756, 298)" filter="url(#softEmbroideryShadow)">
+            <path d="M-64 62 L64 42 L34 156 L-34 166 Z" fill="#FDE4D0" stroke="#D9A888" stroke-width="4"/>
+            <path d="M-46 66 C-72 28, -56 -28, -22 -24 C6 -20, 12 34, -46 66 Z" fill="url(#peachTulipGrad)" stroke="#C98A68" stroke-width="4"/>
+            <path d="M-12 52 C-22 -4, 14 -66, 56 -56 C92 -46, 86 16, -12 52 Z" fill="url(#roseRibbonGrad)" stroke="#9A3B54" stroke-width="4"/>
+            <path d="M24 72 C48 24, 102 12, 118 44 C132 74, 92 112, 24 72 Z" fill="url(#roseRibbonGrad)" stroke="#9A3B54" stroke-width="4"/>
+          </g>
+          <g transform="translate(248, 378)" filter="url(#softEmbroideryShadow)">
+            <circle cx="0" cy="-34" r="22" fill="#FFF7F8" stroke="#D99BA9" stroke-width="3.5"/>
+            <circle cx="32" cy="-10" r="22" fill="#FFF7F8" stroke="#D99BA9" stroke-width="3.5"/>
+            <circle cx="20" cy="28" r="22" fill="#FFF7F8" stroke="#D99BA9" stroke-width="3.5"/>
+            <circle cx="-20" cy="28" r="22" fill="#FFF7F8" stroke="#D99BA9" stroke-width="3.5"/>
+            <circle cx="-32" cy="-10" r="22" fill="#FFF7F8" stroke="#D99BA9" stroke-width="3.5"/>
+            <circle cx="0" cy="0" r="18" fill="#E38CA3" stroke="#A6415C" stroke-width="3"/>
+          </g>
+          <g transform="translate(512, 522)" filter="url(#softEmbroideryShadow)">
+            <text
+              x="0"
+              y="26"
+              text-anchor="middle"
+              font-family="'Cormorant Garamond', Georgia, serif"
+              font-style="italic"
+              font-weight="700"
+              font-size="198"
+              fill="url(#scriptRoseGrad)"
+              stroke="#9D3E58"
+              stroke-width="4.5"
+              letter-spacing="-2"
+            >İlayora</text>
+          </g>
+          <g transform="translate(512, 626)">
+            <line x1="-220" y1="-6" x2="-155" y2="-6" stroke="#8C5462" stroke-width="4" stroke-linecap="round"/>
+            <text
+              x="0"
+              y="4"
+              text-anchor="middle"
+              font-family="'Plus Jakarta Sans', system-ui, sans-serif"
+              font-weight="600"
+              font-size="38"
+              fill="#6E424D"
+              letter-spacing="1.5"
+            >El Yapımı &amp; Tasarım</text>
+            <line x1="155" y1="-6" x2="220" y2="-6" stroke="#8C5462" stroke-width="4" stroke-linecap="round"/>
+          </g>
+          <text x="512" y="696" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-style="italic" font-weight="700" font-size="48" fill="#6D3F4B">“Küçük dokunuşlar,</text>
+          <text x="498" y="746" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-style="italic" font-weight="700" font-size="48" fill="#6D3F4B">büyük mutluluklar”</text>
+          <g transform="translate(316, 756)" filter="url(#softEmbroideryShadow)">
+            <circle cx="0" cy="0" r="68" fill="url(#roseRibbonGrad)" stroke="#9A3B54" stroke-width="4.5"/>
+          </g>
+          <g transform="translate(742, 774)" filter="url(#softEmbroideryShadow)">
+            <circle cx="0" cy="-38" r="26" fill="url(#roseRibbonGrad)" stroke="#9A3B54" stroke-width="4"/>
+            <circle cx="36" cy="-12" r="26" fill="url(#roseRibbonGrad)" stroke="#9A3B54" stroke-width="4"/>
+            <circle cx="22" cy="32" r="26" fill="url(#roseRibbonGrad)" stroke="#9A3B54" stroke-width="4"/>
+            <circle cx="-22" cy="32" r="26" fill="url(#roseRibbonGrad)" stroke="#9A3B54" stroke-width="4"/>
+            <circle cx="-36" cy="-12" r="26" fill="url(#roseRibbonGrad)" stroke="#9A3B54" stroke-width="4"/>
+            <circle cx="0" cy="0" r="20" fill="#F9C6D3" stroke="#A6415C" stroke-width="3.5"/>
+          </g>
+        </g>
+      </svg>`;
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
+
+    const ILAYORA_HD_LOGO_URL = createIlayoraHdLogoDataUrl();
+
+    function syncBrandFavicon() {
+      let link = document.querySelector("link[rel~='icon']");
+      if (!link) {
+        link = document.createElement('link');
+        link.rel = 'icon';
+        document.head.appendChild(link);
+      }
+      link.type = 'image/svg+xml';
+      link.href = ILAYORA_HD_LOGO_URL;
+    }
+
+    function createAttachedBouquetImageUrl(style = 'blush-peach-arrangement') {
+      const uid = `${style}-${Math.abs(String(style).split('').reduce((a, c) => ((a << 5) - a + c.charCodeAt(0)) | 0, 0))}`;
+
+      if (style === 'blue-lily-clematis-bouquet') {
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 750">
+          <defs>
+            <linearGradient id="sky-${uid}" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#C7CFD6"/>
+              <stop offset="58%" stop-color="#DDE2E6"/>
+              <stop offset="100%" stop-color="#BDB7B0"/>
+            </linearGradient>
+            <linearGradient id="cobalt-${uid}" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#2758C8"/>
+              <stop offset="55%" stop-color="#14368A"/>
+              <stop offset="100%" stop-color="#0B225E"/>
+            </linearGradient>
+            <linearGradient id="skyFlower-${uid}" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#C8E1FC"/>
+              <stop offset="60%" stop-color="#89B6E8"/>
+              <stop offset="100%" stop-color="#5888C2"/>
+            </linearGradient>
+            <linearGradient id="wrapBlue-${uid}" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#7695B2"/>
+              <stop offset="100%" stop-color="#4A6782"/>
+            </linearGradient>
+          </defs>
+          <rect width="600" height="750" fill="url(#sky-${uid})"/>
+          <rect x="0" y="510" width="600" height="240" fill="#C6BFB7" opacity="0.72"/>
+          <path d="M95 270 L535 365 L405 645 L245 645 Z" fill="url(#wrapBlue-${uid})"/>
+          <path d="M168 355 L465 422 L382 645 L252 645 Z" fill="#5D7B96"/>
+          <path d="M254 645 L382 645 L398 750 L238 750 Z" fill="#587590"/>
+          <path d="M256 668 Q318 686 380 668" fill="none" stroke="#1E4DB7" stroke-width="10" stroke-linecap="round"/>
+          <g transform="translate(215, 395) rotate(-16)">
+            <ellipse cx="0" cy="-62" rx="28" ry="62" fill="url(#cobalt-${uid})"/>
+            <ellipse cx="62" cy="0" rx="62" ry="28" fill="url(#cobalt-${uid})"/>
+            <ellipse cx="0" cy="62" rx="28" ry="62" fill="url(#cobalt-${uid})"/>
+            <ellipse cx="-62" cy="0" rx="62" ry="28" fill="url(#cobalt-${uid})"/>
+            <circle cx="0" cy="0" r="18" fill="#F4F7FC"/>
+          </g>
+          <g transform="translate(362, 365) rotate(18)">
+            <ellipse cx="0" cy="-70" rx="30" ry="70" fill="url(#skyFlower-${uid})"/>
+            <ellipse cx="68" cy="-12" rx="66" ry="28" transform="rotate(14 68 -12)" fill="url(#skyFlower-${uid})"/>
+            <ellipse cx="52" cy="56" rx="28" ry="66" transform="rotate(35 52 56)" fill="url(#skyFlower-${uid})"/>
+            <ellipse cx="-52" cy="56" rx="28" ry="66" transform="rotate(-35 -52 56)" fill="url(#skyFlower-${uid})"/>
+            <ellipse cx="-68" cy="-12" rx="66" ry="28" transform="rotate(-14 -68 -12)" fill="url(#skyFlower-${uid})"/>
+            <circle cx="0" cy="0" r="18" fill="#F8FBFF"/>
+          </g>
+          <g transform="translate(278, 268) rotate(-8)">
+            <ellipse cx="0" cy="-52" rx="24" ry="52" fill="url(#cobalt-${uid})"/>
+            <ellipse cx="52" cy="0" rx="52" ry="24" fill="#3266D4"/>
+            <ellipse cx="0" cy="52" rx="24" ry="52" fill="url(#cobalt-${uid})"/>
+            <ellipse cx="-52" cy="0" rx="52" ry="24" fill="#2A5BC4"/>
+            <circle cx="0" cy="0" r="14" fill="#F4F7FC"/>
+          </g>
+        </svg>`;
+        return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+      }
+
+      if (style === 'lilac-purple-yellow-bouquet') {
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 750">
+          <defs>
+            <linearGradient id="roomBg-${uid}" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#8A7665"/>
+              <stop offset="55%" stop-color="#A89482"/>
+              <stop offset="100%" stop-color="#6F5B4C"/>
+            </linearGradient>
+            <linearGradient id="lilacWrap-${uid}" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#F2E6F7"/>
+              <stop offset="100%" stop-color="#D4C0DF"/>
+            </linearGradient>
+            <linearGradient id="purpleLily-${uid}" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#6E28B5"/>
+              <stop offset="100%" stop-color="#3B106B"/>
+            </linearGradient>
+            <linearGradient id="softLavender-${uid}" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#C8B9F2"/>
+              <stop offset="100%" stop-color="#9682D4"/>
+            </linearGradient>
+            <linearGradient id="creamLily-${uid}" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#FFFDF7"/>
+              <stop offset="100%" stop-color="#E7DEC9"/>
+            </linearGradient>
+          </defs>
+          <rect width="600" height="750" fill="url(#roomBg-${uid})"/>
+          <rect x="0" y="545" width="600" height="205" fill="#8C6746"/>
+          <path d="M110 495 L325 110 L575 450 L445 685 L150 585 Z" fill="url(#lilacWrap-${uid})" stroke="#D8AF5E" stroke-width="6"/>
+          <path d="M175 520 L330 220 L515 470 L410 655 Z" fill="#F8F0FC" opacity="0.88"/>
+          <path d="M475 445 L585 320 L555 360 L495 470 Z" fill="#2E5924"/>
+          <g transform="translate(245, 325) rotate(-18)">
+            <ellipse cx="0" cy="-64" rx="27" ry="64" fill="url(#softLavender-${uid})"/>
+            <ellipse cx="64" cy="-12" rx="64" ry="27" transform="rotate(14 64 -12)" fill="url(#softLavender-${uid})"/>
+            <ellipse cx="46" cy="56" rx="27" ry="62" transform="rotate(35 46 56)" fill="url(#softLavender-${uid})"/>
+            <ellipse cx="-46" cy="56" rx="27" ry="62" transform="rotate(-35 -46 56)" fill="url(#softLavender-${uid})"/>
+            <ellipse cx="-64" cy="-12" rx="64" ry="27" transform="rotate(-14 -64 -12)" fill="url(#softLavender-${uid})"/>
+            <circle cx="0" cy="0" r="14" fill="#FFD919"/>
+          </g>
+          <g transform="translate(335, 225) rotate(8)">
+            <ellipse cx="0" cy="-62" rx="26" ry="62" fill="url(#creamLily-${uid})"/>
+            <ellipse cx="62" cy="-12" rx="62" ry="26" transform="rotate(14 62 -12)" fill="url(#creamLily-${uid})"/>
+            <ellipse cx="44" cy="54" rx="26" ry="58" transform="rotate(35 44 54)" fill="url(#creamLily-${uid})"/>
+            <ellipse cx="-44" cy="54" rx="26" ry="58" transform="rotate(-35 -44 54)" fill="url(#creamLily-${uid})"/>
+            <ellipse cx="-62" cy="-12" rx="62" ry="26" transform="rotate(-14 -62 -12)" fill="url(#creamLily-${uid})"/>
+            <circle cx="0" cy="0" r="14" fill="#FFD919"/>
+          </g>
+          <g transform="translate(212, 435) rotate(-25)">
+            <ellipse cx="0" cy="-60" rx="26" ry="60" fill="url(#purpleLily-${uid})"/>
+            <ellipse cx="60" cy="-10" rx="60" ry="26" transform="rotate(14 60 -10)" fill="url(#purpleLily-${uid})"/>
+            <ellipse cx="42" cy="52" rx="26" ry="56" transform="rotate(35 42 52)" fill="url(#purpleLily-${uid})"/>
+            <ellipse cx="-42" cy="52" rx="26" ry="56" transform="rotate(-35 -42 52)" fill="url(#purpleLily-${uid})"/>
+            <ellipse cx="-60" cy="-10" rx="60" ry="26" transform="rotate(-14 -60 -10)" fill="url(#purpleLily-${uid})"/>
+            <circle cx="0" cy="0" r="13" fill="#FFD919"/>
+          </g>
+          <g transform="translate(335, 535) rotate(12)">
+            <ellipse cx="0" cy="-62" rx="27" ry="62" fill="url(#creamLily-${uid})"/>
+            <ellipse cx="62" cy="-12" rx="62" ry="27" transform="rotate(14 62 -12)" fill="url(#creamLily-${uid})"/>
+            <ellipse cx="44" cy="54" rx="27" ry="58" transform="rotate(35 44 54)" fill="url(#creamLily-${uid})"/>
+            <ellipse cx="-44" cy="54" rx="27" ry="58" transform="rotate(-35 -44 54)" fill="url(#creamLily-${uid})"/>
+            <ellipse cx="-62" cy="-12" rx="62" ry="27" transform="rotate(-14 -62 -12)" fill="url(#creamLily-${uid})"/>
+            <circle cx="0" cy="0" r="14" fill="#FFD919"/>
+          </g>
+          <g fill="#FFE119" stroke="#D9B200" stroke-width="2">
+            <circle cx="425" cy="235" r="18"/>
+            <circle cx="268" cy="495" r="17"/>
+            <circle cx="322" cy="482" r="16"/>
+            <circle cx="445" cy="485" r="15"/>
+          </g>
+        </svg>`;
+        return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+      }
+
+      if (style === 'ice-blue-white-ribbon-bouquet') {
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 750">
+          <defs>
+            <linearGradient id="woodBg-${uid}" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#B89B82"/>
+              <stop offset="60%" stop-color="#9A7C64"/>
+              <stop offset="100%" stop-color="#7B5F49"/>
+            </linearGradient>
+            <linearGradient id="iceBlue-${uid}" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#BBE3FA"/>
+              <stop offset="100%" stop-color="#72B6E2"/>
+            </linearGradient>
+            <linearGradient id="pearlWhite-${uid}" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#FFFFFF"/>
+              <stop offset="100%" stop-color="#E4EFF7"/>
+            </linearGradient>
+          </defs>
+          <rect width="600" height="750" fill="url(#woodBg-${uid})"/>
+          <rect x="0" y="540" width="600" height="210" fill="#8C674B"/>
+          <line x1="0" y1="590" x2="600" y2="590" stroke="#6F4E35" stroke-width="3"/>
+          <line x1="0" y1="655" x2="600" y2="655" stroke="#6F4E35" stroke-width="3"/>
+          <path d="M275 30 L575 235 L425 565 L175 565 L25 275 Z" fill="#F7FAFC" stroke="#D5B26E" stroke-width="6"/>
+          <path d="M205 535 L395 535 L425 705 L185 705 Z" fill="#F2F6FA"/>
+          <g transform="translate(235, 145) rotate(-14)">
+            <ellipse cx="0" cy="-42" rx="18" ry="42" fill="url(#pearlWhite-${uid})"/>
+            <ellipse cx="42" cy="0" rx="42" ry="18" fill="url(#pearlWhite-${uid})"/>
+            <ellipse cx="0" cy="42" rx="18" ry="42" fill="url(#pearlWhite-${uid})"/>
+            <ellipse cx="-42" cy="0" rx="42" ry="18" fill="url(#pearlWhite-${uid})"/>
+            <circle cx="0" cy="0" r="10" fill="#77B9E4"/>
+          </g>
+          <g transform="translate(385, 225) rotate(16)">
+            <ellipse cx="0" cy="-46" rx="20" ry="46" fill="url(#iceBlue-${uid})"/>
+            <ellipse cx="46" cy="0" rx="46" ry="20" fill="url(#iceBlue-${uid})"/>
+            <ellipse cx="0" cy="46" rx="20" ry="46" fill="url(#iceBlue-${uid})"/>
+            <ellipse cx="-46" cy="0" rx="46" ry="20" fill="url(#iceBlue-${uid})"/>
+            <circle cx="0" cy="0" r="11" fill="#E8F5FD"/>
+          </g>
+          <g transform="translate(452, 315) rotate(22)">
+            <ellipse cx="0" cy="-54" rx="23" ry="54" fill="url(#iceBlue-${uid})"/>
+            <ellipse cx="54" cy="0" rx="54" ry="23" fill="url(#iceBlue-${uid})"/>
+            <ellipse cx="0" cy="54" rx="23" ry="54" fill="url(#iceBlue-${uid})"/>
+            <ellipse cx="-54" cy="0" rx="54" ry="23" fill="url(#iceBlue-${uid})"/>
+            <circle cx="0" cy="0" r="12" fill="#FFFFFF"/>
+          </g>
+          <g transform="translate(185, 365) rotate(-20)">
+            <ellipse cx="0" cy="-50" rx="22" ry="50" fill="url(#iceBlue-${uid})"/>
+            <ellipse cx="50" cy="0" rx="50" ry="22" fill="url(#iceBlue-${uid})"/>
+            <ellipse cx="0" cy="50" rx="22" ry="50" fill="url(#iceBlue-${uid})"/>
+            <ellipse cx="-50" cy="0" rx="50" ry="22" fill="url(#iceBlue-${uid})"/>
+            <circle cx="0" cy="0" r="11" fill="#FFFFFF"/>
+          </g>
+          <g transform="translate(298, 355) rotate(5)">
+            <ellipse cx="0" cy="-76" rx="32" ry="76" fill="url(#pearlWhite-${uid})" stroke="#D6E6F2" stroke-width="2"/>
+            <ellipse cx="74" cy="-14" rx="72" ry="30" transform="rotate(14 74 -14)" fill="url(#pearlWhite-${uid})" stroke="#D6E6F2" stroke-width="2"/>
+            <ellipse cx="56" cy="62" rx="30" ry="70" transform="rotate(35 56 62)" fill="url(#pearlWhite-${uid})" stroke="#D6E6F2" stroke-width="2"/>
+            <ellipse cx="-56" cy="62" rx="30" ry="70" transform="rotate(-35 -56 62)" fill="url(#pearlWhite-${uid})" stroke="#D6E6F2" stroke-width="2"/>
+            <ellipse cx="-74" cy="-14" rx="72" ry="30" transform="rotate(-14 -74 -14)" fill="url(#pearlWhite-${uid})" stroke="#D6E6F2" stroke-width="2"/>
+            <circle cx="0" cy="0" r="18" fill="#8CC5EA"/>
+          </g>
+          <g transform="translate(302, 535)">
+            <ellipse cx="-38" cy="-8" rx="38" ry="18" transform="rotate(-18 -38 -8)" fill="#D7ECFA" opacity="0.9"/>
+            <ellipse cx="38" cy="-8" rx="38" ry="18" transform="rotate(18 38 -8)" fill="#D7ECFA" opacity="0.9"/>
+            <path d="M-12 8 L-65 115 L-35 122 L0 22 Z" fill="#C6E2F6" opacity="0.85"/>
+            <path d="M12 8 L58 118 L86 110 L18 20 Z" fill="#C6E2F6" opacity="0.85"/>
+            <circle cx="0" cy="0" r="12" fill="#AED8F4"/>
+          </g>
+        </svg>`;
+        return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+      }
+
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 750">
+        <defs>
+          <linearGradient id="doorGrad-${uid}" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#D8D0C6"/>
+            <stop offset="50%" stop-color="#CEC5BA"/>
+            <stop offset="100%" stop-color="#B8AEA2"/>
+          </linearGradient>
+          <linearGradient id="blushL-${uid}" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#FFBDD0"/>
+            <stop offset="60%" stop-color="#EB8AA6"/>
+            <stop offset="100%" stop-color="#CC6885"/>
+          </linearGradient>
+          <linearGradient id="peachL-${uid}" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#FFE4BD"/>
+            <stop offset="100%" stop-color="#F2B187"/>
+          </linearGradient>
+          <linearGradient id="whitePink-${uid}" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#FFF7F8"/>
+            <stop offset="70%" stop-color="#F9C5CE"/>
+            <stop offset="100%" stop-color="#E793A8"/>
+          </linearGradient>
+        </defs>
+        <rect width="600" height="750" fill="url(#doorGrad-${uid})"/>
+        <rect x="96" y="0" width="408" height="485" fill="#DFD7CC" stroke="#EAE2D7" stroke-width="6"/>
+        <rect x="96" y="516" width="408" height="234" fill="#DFD7CC" stroke="#EAE2D7" stroke-width="6"/>
+        <path d="M130 330 L470 330 L415 510 L185 510 Z" fill="#FBF4E4" opacity="0.92" stroke="#E5D5B8" stroke-width="3"/>
+        <path d="M165 335 C95 315, 70 265, 102 235 C148 248, 175 292, 165 335 Z" fill="#4D6A35"/>
+        <path d="M435 330 C505 310, 530 260, 498 230 C452 243, 425 287, 435 330 Z" fill="#4D6A35"/>
+        <g transform="translate(268, 178) rotate(-14)">
+          <ellipse cx="0" cy="-62" rx="28" ry="62" fill="url(#blushL-${uid})"/>
+          <ellipse cx="64" cy="-16" rx="64" ry="27" transform="rotate(15 64 -16)" fill="url(#blushL-${uid})"/>
+          <ellipse cx="46" cy="54" rx="27" ry="62" transform="rotate(36 46 54)" fill="url(#blushL-${uid})"/>
+          <ellipse cx="-46" cy="54" rx="27" ry="62" transform="rotate(-36 -46 54)" fill="url(#blushL-${uid})"/>
+          <ellipse cx="-64" cy="-16" rx="64" ry="27" transform="rotate(-15 -64 -16)" fill="url(#blushL-${uid})"/>
+          <circle cx="0" cy="0" r="16" fill="#FFF3F6"/>
+        </g>
+        <g transform="translate(328, 258) rotate(12)">
+          <ellipse cx="0" cy="-64" rx="29" ry="64" fill="url(#peachL-${uid})"/>
+          <ellipse cx="66" cy="-14" rx="64" ry="28" transform="rotate(14 66 -14)" fill="url(#peachL-${uid})"/>
+          <ellipse cx="48" cy="56" rx="28" ry="62" transform="rotate(35 48 56)" fill="url(#peachL-${uid})"/>
+          <ellipse cx="-48" cy="56" rx="28" ry="62" transform="rotate(-35 -48 56)" fill="url(#peachL-${uid})"/>
+          <ellipse cx="-66" cy="-14" rx="64" ry="28" transform="rotate(-14 -66 -14)" fill="url(#peachL-${uid})"/>
+          <circle cx="0" cy="0" r="16" fill="#FFF8EA"/>
+        </g>
+        <g transform="translate(212, 345) rotate(-24)">
+          <ellipse cx="0" cy="-68" rx="31" ry="68" fill="url(#blushL-${uid})"/>
+          <ellipse cx="70" cy="-14" rx="68" ry="29" transform="rotate(14 70 -14)" fill="url(#blushL-${uid})"/>
+          <ellipse cx="52" cy="58" rx="29" ry="66" transform="rotate(35 52 58)" fill="url(#blushL-${uid})"/>
+          <ellipse cx="-52" cy="58" rx="29" ry="66" transform="rotate(-35 -52 58)" fill="url(#blushL-${uid})"/>
+          <ellipse cx="-70" cy="-14" rx="68" ry="29" transform="rotate(-14 -70 -14)" fill="url(#blushL-${uid})"/>
+          <circle cx="0" cy="0" r="17" fill="#FFF2F6"/>
+        </g>
+        <g transform="translate(425, 295) rotate(26)">
+          <ellipse cx="0" cy="-62" rx="28" ry="62" fill="url(#whitePink-${uid})"/>
+          <ellipse cx="62" cy="-12" rx="62" ry="26" transform="rotate(14 62 -12)" fill="url(#whitePink-${uid})"/>
+          <ellipse cx="46" cy="52" rx="26" ry="58" transform="rotate(35 46 52)" fill="url(#whitePink-${uid})"/>
+          <ellipse cx="-46" cy="52" rx="26" ry="58" transform="rotate(-35 -46 52)" fill="url(#whitePink-${uid})"/>
+          <ellipse cx="-62" cy="-12" rx="62" ry="26" transform="rotate(-14 -62 -12)" fill="url(#whitePink-${uid})"/>
+          <circle cx="0" cy="0" r="15" fill="#FFF9FA"/>
+        </g>
+        <circle cx="348" cy="395" r="46" fill="#F294AF"/>
+        <circle cx="348" cy="395" r="24" fill="#E37A99"/>
+      </svg>`;
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
+
+    const ATTACHED_BOUQUET_IMAGES = {
+      pinkPeachArrangement: createAttachedBouquetImageUrl('blush-peach-arrangement'),
+      blueClematisBouquet: createAttachedBouquetImageUrl('blue-lily-clematis-bouquet'),
+      lilacPurpleYellowBouquet: createAttachedBouquetImageUrl('lilac-purple-yellow-bouquet'),
+      iceBlueWhiteRibbonBouquet: createAttachedBouquetImageUrl('ice-blue-white-ribbon-bouquet')
+    };
+
+    const SAMPLE_IMAGE_PRESETS = [
+      {
+        label: 'Pembe & Şeftali Şölin Buket',
+        url: ATTACHED_BOUQUET_IMAGES.pinkPeachArrangement,
+        theme: 'blush-peach-arrangement'
+      },
+      {
+        label: 'Mavi Şölin Zambak Buketi',
+        url: ATTACHED_BOUQUET_IMAGES.blueClematisBouquet,
+        theme: 'blue-lily-clematis-bouquet'
+      },
+      {
+        label: 'Mor, Lila & Sarı Şölin Buket',
+        url: ATTACHED_BOUQUET_IMAGES.lilacPurpleYellowBouquet,
+        theme: 'lilac-purple-yellow-bouquet'
+      },
+      {
+        label: 'Buz Mavisi & Beyaz Kurdeleli Şölin Buket',
+        url: ATTACHED_BOUQUET_IMAGES.iceBlueWhiteRibbonBouquet,
+        theme: 'ice-blue-white-ribbon-bouquet'
+      }
+    ];
+
+    const DEFAULT_PRODUCTS = [
+      {
+        id: 'solin-lale-740',
+        title: 'Pudra Pembe Şölin Lale Buketi',
+        category: 'Zambak & Lale',
+        price: 740,
+        stock: true,
+        badge: '700₺+ Başlangıç',
+        image: ATTACHED_BOUQUET_IMAGES.pinkPeachArrangement,
+        artTheme: 'blush-peach-arrangement',
+        shortDesc: 'Kadifemsi şölin teli yaprakları ve yumuşak pembe-şeftali tonlarıyla elde sarılmış zarif buket.',
+        description: 'Şölin teli kullanılarak her bir taç yaprağı ve yaprağı elde biçimlendirilen Pudra Pembe Şölin Lale Buketi, zarif buket kağıdıyla sunulur.',
+        dimensions: 'Yaklaşık Yükseklik: 30 cm • Çap: 20 cm',
+        careNote: 'Kuru ortamda muhafaza ediniz; yumuşak kuru fırça ile nazikçe temizleyebilirsiniz.'
+      },
+      {
+        id: 'solin-mavi-zambak-880',
+        title: 'Gece Mavisi Şölin Zambak Buketi',
+        category: 'Buketler',
+        price: 880,
+        stock: true,
+        badge: 'Özgün Stil',
+        image: ATTACHED_BOUQUET_IMAGES.blueClematisBouquet,
+        artTheme: 'blue-lily-clematis-bouquet',
+        shortDesc: 'Kobalt ve buz mavisi şölin teli zambak-klematis çiçeklerin gri-mavi buket sarmasında naif sunumu.',
+        description: 'Farklı mavi tonlarındaki şölin telleriyle elde hazırlanan zambak ve klematis formlu çiçekler, zarif buket kağıdıyla bir araya gelir.',
+        dimensions: 'Yaklaşık Yükseklik: 34 cm • Çap: 24 cm',
+        careNote: 'İç mekân sergilemeye uygundur; yaprakları elinizle hafifçe açarak hacim verebilirsiniz.'
+      },
+      {
+        id: 'solin-mor-lila-1120',
+        title: 'Mor & Lila Şölin Zambak Buketi',
+        category: 'Buketler',
+        price: 1120,
+        stock: true,
+        badge: 'Kargo Bedava',
+        image: ATTACHED_BOUQUET_IMAGES.lilacPurpleYellowBouquet,
+        artTheme: 'lilac-purple-yellow-bouquet',
+        shortDesc: 'Mor, lila ve krem şölin teli zambakların sarı tomurcuk ve altın kenarlı sarmayla zarif uyumu.',
+        description: 'Mor, lila ve krem tonlarındaki şölin telleriyle elde şekillendirilen zambak çiçekleri, altın şeritli buket sarmasıyla hazırlanır. 1.000 TL üzeri olduğu için kargo ücretsizdir.',
+        dimensions: 'Yaklaşık Yükseklik: 36 cm • Çap: 26 cm',
+        careNote: 'Tozlandığında yumuşak kuru fırça ile nazikçe bakım yapabilirsiniz.'
+      },
+      {
+        id: 'solin-buz-mavisi-1390',
+        title: 'Buz Mavisi & Beyaz Kurdeleli Şölin Buket',
+        category: 'Hediyelik',
+        price: 1390,
+        stock: true,
+        badge: 'Hediye Favorisi',
+        image: ATTACHED_BOUQUET_IMAGES.iceBlueWhiteRibbonBouquet,
+        artTheme: 'ice-blue-white-ribbon-bouquet',
+        shortDesc: 'Buz mavisi ve inci beyazı şölin teli zambakların tül kurdeleli zarif hediye buketi.',
+        description: 'Buz mavisi ve beyaz şölin teli zambak çiçekleriyle elde hazırlanan bu buket; özel günler ve hediyelik sunumlar için şık kurdele detayıyla tamamlanır.',
+        dimensions: 'Yaklaşık Yükseklik: 38 cm • Çap: 27 cm',
+        careNote: 'Kuru bir ortamda muhafaza ediniz; hediye notu isteklerinizi sipariş notuna ekleyebilirsiniz.'
+      },
+      {
+        id: 'solin-aranjman-1680',
+        title: 'Bahar Esintisi Şölin Aranjmanı',
+        category: 'Aranjmanlar',
+        price: 1680,
+        stock: true,
+        badge: 'Çok Sevilen',
+        image: ATTACHED_BOUQUET_IMAGES.pinkPeachArrangement,
+        artTheme: 'blush-peach-arrangement',
+        shortDesc: 'Katmanlı pudra pembe ve şeftali şölin çiçeklerden oluşan dolgun aranjman.',
+        description: 'Çok sayıda el yapımı şölin teli çiçeğin ve yeşil yaprak dallarının uyumuyla hazırlanan bu tasarım, yaşam alanlarına sıcak bir dokunuş katar.',
+        dimensions: 'Yaklaşık Yükseklik: 38 cm • Çap: 28 cm',
+        careNote: 'Doğrudan nemli yüzeylere koymayınız; formunu dilediğiniz gibi ayarlayabilirsiniz.'
+      },
+      {
+        id: 'solin-ozel-buket-1950',
+        title: 'İlayora Özel Koleksiyon Şölin Buketi',
+        category: 'Hediyelik',
+        price: 1950,
+        stock: true,
+        badge: 'Özel Koleksiyon',
+        image: ATTACHED_BOUQUET_IMAGES.lilacPurpleYellowBouquet,
+        artTheme: 'lilac-purple-yellow-bouquet',
+        shortDesc: 'Özel günler için yoğun şölin teli işçiliğiyle hazırlanan büyük boy tasarım buket.',
+        description: 'Atölyemizde en ince şölin teli detaylarıyla elde hazırlanan özel koleksiyon buketi; uzun ömürlü ve özenli sunumuyla öne çıkar.',
+        dimensions: 'Yaklaşık Yükseklik: 42 cm • Çap: 32 cm',
+        careNote: 'Kuru bir köşede uzun yıllar saklayabilirsiniz.'
+      }
+    ];
+
+    const DEFAULT_ORDERS = [
+      {
+        id: 'ILY-1042',
+        date: '2026-12-03 14:20',
+        customerName: 'Elif Kaya',
+        phone: '0532 555 12 34',
+        address: 'Moda Cad. Gül Sok. No: 14 Daire: 5, Kadıköy / İstanbul',
+        note: 'Hediye notuna: "Her mevsim şölin çiçeklerinle açsın" yazılabilir mi?',
+        paymentMethod: 'Havale / EFT',
+        items: [
+          { id: 'solin-mor-lila-1120', title: 'Mor & Lila Şölin Zambak Buketi', price: 1120, qty: 1 }
+        ],
+        subtotal: 1120,
+        shipping: 0,
+        total: 1120,
+        status: 'Hazırlanıyor'
+      }
+    ];
+
+    const DEFAULT_SETTINGS = {
+      siteName: 'İlayora',
+      tagline: 'El Yapımı Şölin Teli Çiçek',
+      heroTitle: 'Şölin telinin naif dokusuyla açan çiçekler: İlayora',
+      heroSubtitle: 'Her biri sevgiyle ve sabırla şölin teliyle elde hazırlanan zambak, lale ve özel buket tasarımlarıyla yaşam alanlarınıza solmayan bir sıcaklık katıyoruz.',
+      announcementText: '✨ 1.000 TL ve üzeri siparişlerde kargo bedava • Tüm şölin çiçekler şölin teli ile elde hazırlanır',
+      showAnnouncement: true,
+      phone: '+90 (530) 412 88 90',
+      whatsapp: '905304128890',
+      ibanHolder: 'İlayora El Yapımı Atölye',
+      ibanNumber: 'TR00 0000 0000 0000 0000 0000 00',
+      liveSiteUrl: '',
+      autoWhatsAppOnOrder: true,
+      email: 'merhaba@ilayora.com',
+      city: 'İstanbul • Türkiye Geneli Kargo',
+      aboutText: 'İlayora, şölin teli ile el emeğinin sıcaklığını bir araya getiren naif bir atölye hayaliyle doğdu. Her bir kadifemsi yaprağı ve dalı elde biçimlendiriyor; ister kendi yaşam alanınızda ister sevdiklerinizin yüzünde uzun süre kalacak özel şölin çiçekler üretiyoruz.',
+      shippingFee: 150,
+      freeShippingThreshold: 1000,
+      themeMode: 'light',
+      activePaletteId: 'soft-blush-leaf',
+      activeDarkPaletteId: 'cherry-charcoal-rose',
+      colors: { ...LIGHT_PALETTES[0].colors },
+      darkColors: { ...DARK_PALETTES[0].colors },
+      panelPinEnabled: false,
+      panelPin: '1234'
+    };
+
+    function createInitialState() {
+      return {
+        settings: {
+          ...DEFAULT_SETTINGS,
+          colors: { ...DEFAULT_SETTINGS.colors },
+          darkColors: { ...DEFAULT_SETTINGS.darkColors }
+        },
+        products: DEFAULT_PRODUCTS.map(p => ({ ...p })),
+        orders: DEFAULT_ORDERS.map(o => ({ ...o, items: o.items.map(i => ({ ...i })) })),
+        cart: [{ id: 'solin-lale-740', qty: 1 }]
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createInitialState();
+        const parsed = JSON.parse(raw);
+        const base = createInitialState();
+        return {
+          settings: {
+            ...base.settings,
+            ...(parsed.settings || {}),
+            colors: {
+              ...base.settings.colors,
+              ...((parsed.settings && parsed.settings.colors) || {})
+            },
+            darkColors: {
+              ...base.settings.darkColors,
+              ...((parsed.settings && parsed.settings.darkColors) || {})
+            }
+          },
+          products: Array.isArray(parsed.products) && parsed.products.length > 0
+            ? parsed.products
+            : base.products,
+          orders: Array.isArray(parsed.orders) ? parsed.orders : base.orders,
+          cart: Array.isArray(parsed.cart) ? parsed.cart : []
+        };
+      } catch (err) {
+        console.error('Durum yüklenirken hata oluştu:', err);
+        return createInitialState();
+      }
+    }
+
+    let state = loadState();
+
+    const uiState = {
+      activeView: 'store',
+      panelTab: 'general',
+      panelUnlocked: false,
+      selectedCategory: 'Tümü',
+      searchQuery: '',
+      orderLookupQuery: '',
+      orderLookupResult: null,
+      sortBy: 'featured',
+      cartOpen: false,
+      checkoutOpen: false,
+      mobileMenuOpen: false,
+      detailProductId: null,
+      editingProductId: null,
+      orderSuccess: null,
+      toast: null
+    };
+
+    let toastTimer = null;
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        applyThemeColors();
+      } catch (err) {
+        console.error('Durum kaydedilirken hata oluştu:', err);
+        showToast('Tarayıcı depolama alanı dolu veya kısıtlı olabilir.');
+      }
+    }
+
+    function applyThemeColors() {
+      const isDark = state.settings.themeMode === 'dark';
+      const c = isDark
+        ? (state.settings.darkColors || DEFAULT_SETTINGS.darkColors)
+        : (state.settings.colors || DEFAULT_SETTINGS.colors);
+      const root = document.documentElement;
+      root.classList.toggle('dark', isDark);
+      root.style.setProperty('--bg-cream', c.bgCream);
+      root.style.setProperty('--bg-surface', c.bgSurface);
+      root.style.setProperty('--bg-card', c.bgCard || c.bgSurface);
+      root.style.setProperty('--color-primary', c.primary);
+      root.style.setProperty('--color-primary-dark', c.primaryDark);
+      root.style.setProperty('--color-secondary', c.secondary);
+      root.style.setProperty('--color-accent', c.accent);
+      root.style.setProperty('--color-text', c.text);
+      root.style.setProperty('--color-muted', c.muted);
+      document.title = `${state.settings.siteName} — ${state.settings.tagline}`;
+      syncBrandFavicon();
+    }
+
+    function toggleThemeMode() {
+      state.settings.themeMode = state.settings.themeMode === 'dark' ? 'light' : 'dark';
+      saveState();
+      showToast(state.settings.themeMode === 'dark' ? 'Karanlık mod aktif edildi.' : 'Açık pembe mod aktif edildi.');
+      render();
+    }
+
+    function formatPrice(amount) {
+      const num = Number(amount) || 0;
+      return new Intl.NumberFormat('tr-TR', {
+        style: 'currency',
+        currency: 'TRY',
+        minimumFractionDigits: 0,
+        maximumFractionDigits: 0
+      }).format(num);
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showToast(message) {
+      uiState.toast = message;
+      renderToastOnly();
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        uiState.toast = null;
+        renderToastOnly();
+      }, 3000);
+    }
+
+    function renderToastOnly() {
+      const existing = document.getElementById('toast-container');
+      if (!existing) return;
+      if (!uiState.toast) {
+        existing.innerHTML = '';
+        return;
+      }
+      existing.innerHTML = `
+        <div class="fixed bottom-5 right-5 z-[90] max-w-sm bg-charcoal text-cream px-4 py-3 rounded-2xl shadow-xl border border-cream/15 flex items-center gap-2.5 animate-fade-in">
+          <span class="w-2.5 h-2.5 rounded-full bg-rose shrink-0"></span>
+          <span class="text-sm font-medium leading-snug">${escapeHtml(uiState.toast)}</span>
+        </div>
+      `;
+    }
+
+    function getCartTotals() {
+      let count = 0;
+      let subtotal = 0;
+      const detailedItems = [];
+
+      for (const item of state.cart) {
+        const product = state.products.find(p => p.id === item.id);
+        if (!product) continue;
+        const qty = Math.max(1, Number(item.qty) || 1);
+        const lineTotal = (Number(product.price) || 0) * qty;
+        count += qty;
+        subtotal += lineTotal;
+        detailedItems.push({ product, qty, lineTotal });
+      }
+
+      const threshold = Math.max(0, Number(state.settings.freeShippingThreshold) || 1000);
+      const baseFee = Math.max(0, Number(state.settings.shippingFee) || 0);
+      const freeShipping = subtotal === 0 || subtotal >= threshold;
+      const shipping = freeShipping ? 0 : baseFee;
+      const remainingForFreeShipping = Math.max(0, threshold - subtotal);
+      const total = subtotal + shipping;
+
+      return {
+        items: detailedItems,
+        count,
+        subtotal,
+        shipping,
+        freeShipping,
+        threshold,
+        remainingForFreeShipping,
+        total
+      };
+    }
+
+    function renderBotanicalFallbackSvg(title = 'İlayora Şölin Çiçek') {
+      const dataUrl = ATTACHED_BOUQUET_IMAGES.pinkPeachArrangement;
+      return `
+        <div class="w-full h-full flex flex-col items-center justify-center p-4 text-center select-none bg-surface">
+          <img src="${dataUrl}" alt="${escapeHtml(title)}" class="w-36 h-36 sm:w-40 sm:h-40 object-contain rounded-2xl shadow-xs" />
+          <span class="mt-2 text-xs font-semibold tracking-wide text-charcoal/85 line-clamp-1">${escapeHtml(title)}</span>
+          <span class="mt-0.5 text-[11px] text-muted">Şölin Teli El Yapımı • Görsel Değiştirilebilir</span>
+        </div>
+      `;
+    }
+
+    function renderProductVisual(product, extraClass = '') {
+      const hasUrl = typeof product.image === 'string' && product.image.trim().length > 0;
+      const fallbackHtml = renderBotanicalFallbackSvg(product.title).replace(/"/g, '&quot;');
+
+      if (!hasUrl) {
+        return `<div class="w-full h-full ${extraClass}">${renderBotanicalFallbackSvg(product.title)}</div>`;
+      }
+
+      return `
+        <div class="relative w-full h-full overflow-hidden bg-surface ${extraClass}">
+          <img
+            src="${escapeHtml(product.image.trim())}"
+            alt="${escapeHtml(product.title)}"
+            loading="lazy"
+            onerror="this.parentElement.innerHTML = '${fallbackHtml}'"
+            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+          />
+        </div>
+      `;
+    }
+
+    function addToCart(productId, qty = 1, openDrawer = false) {
+      const product = state.products.find(p => p.id === productId);
+      if (!product) {
+        showToast('Ürün bulunamadı.');
+        return;
+      }
+      if (!product.stock) {
+        showToast('Bu tasarım şu an stokta bulunmuyor.');
+        return;
+      }
+
+      const existing = state.cart.find(item => item.id === productId);
+      if (existing) {
+        existing.qty = (Number(existing.qty) || 1) + Math.max(1, Number(qty) || 1);
+      } else {
+        state.cart.push({ id: productId, qty: Math.max(1, Number(qty) || 1) });
+      }
+
+      saveState();
+      showToast(`"${product.title}" sepete eklendi.`);
+      if (openDrawer) {
+        uiState.cartOpen = true;
+        uiState.detailProductId = null;
+      }
+      render();
+    }
+
+    function updateCartQty(productId, delta) {
+      const idx = state.cart.findIndex(item => item.id === productId);
+      if (idx === -1) return;
+      const nextQty = (Number(state.cart[idx].qty) || 1) + delta;
+      if (nextQty <= 0) {
+        state.cart.splice(idx, 1);
+      } else {
+        state.cart[idx].qty = nextQty;
+      }
+      saveState();
+      render();
+    }
+
+    function removeFromCart(productId) {
+      state.cart = state.cart.filter(item => item.id !== productId);
+      saveState();
+      showToast('Ürün sepetten çıkarıldı.');
+      render();
+    }
+
+    function openCheckout() {
+      const totals = getCartTotals();
+      if (totals.items.length === 0) {
+        showToast('Ödeme adımına geçmek için sepetinize ürün ekleyin.');
+        return;
+      }
+      uiState.cartOpen = false;
+      uiState.checkoutOpen = true;
+      render();
+    }
+
+    function submitOrder(e) {
+      e.preventDefault();
+      const totals = getCartTotals();
+      if (totals.items.length === 0) {
+        showToast('Sepetiniz boş.');
+        return;
+      }
+
+      const formData = new FormData(e.target);
+      const customerName = String(formData.get('customerName') || '').trim();
+      const phone = String(formData.get('phone') || '').trim();
+      const address = String(formData.get('address') || '').trim();
+      const paymentMethod = String(formData.get('paymentMethod') || 'Kapıda Ödeme').trim();
+      const note = String(formData.get('note') || '').trim();
+
+      if (!customerName || !phone || !address) {
+        showToast('Lütfen ad soyad, telefon ve teslimat adresi alanlarını doldurun.');
+        return;
+      }
+
+      const randomNum = Math.floor(1050 + Math.random() * 8900);
+      const newOrder = {
+        id: `ILY-${randomNum}`,
+        date: new Date().toLocaleString('tr-TR', { dateStyle: 'short', timeStyle: 'short' }),
+        customerName,
+        phone,
+        address,
+        note,
+        paymentMethod,
+        items: totals.items.map(i => ({
+          id: i.product.id,
+          title: i.product.title,
+          price: i.product.price,
+          qty: i.qty
+        })),
+        subtotal: totals.subtotal,
+        shipping: totals.shipping,
+        total: totals.total,
+        status: 'Yeni Sipariş'
+      };
+
+      state.orders.unshift(newOrder);
+      state.cart = [];
+      saveState();
+
+      const cleanWa = String(state.settings.whatsapp || '').replace(/\D+/g, '');
+      const itemsText = newOrder.items
+        .map(i => `• ${i.title} x${i.qty} (${formatPrice((Number(i.price) || 0) * (Number(i.qty) || 1))})`)
+        .join('\n');
+      const waMessage = [
+        `🌸 *Yeni İlayora Şölin Siparişi (#${newOrder.id})*`,
+        `Tarih: ${newOrder.date}`,
+        `Müşteri: ${newOrder.customerName} (${newOrder.phone})`,
+        `Ödeme: ${newOrder.paymentMethod}`,
+        `Adres: ${newOrder.address}`,
+        newOrder.note ? `Not: ${newOrder.note}` : '',
+        '',
+        `*Ürünler:*`,
+        itemsText,
+        `Ara Toplam: ${formatPrice(newOrder.subtotal)}`,
+        `Kargo: ${newOrder.shipping === 0 ? 'Ücretsiz' : formatPrice(newOrder.shipping)}`,
+        `*Genel Toplam: ${formatPrice(newOrder.total)}*`
+      ].filter(Boolean).join('\n');
+      const waNotifyUrl = cleanWa
+        ? `https://wa.me/${cleanWa}?text=${encodeURIComponent(waMessage)}`
+        : '';
+
+      if (state.settings.autoWhatsAppOnOrder && waNotifyUrl) {
+        try {
+          window.open(waNotifyUrl, '_blank', 'noopener,noreferrer');
+        } catch (err) {
+          console.error('WhatsApp bildirimi açılamadı:', err);
+        }
+      }
+
+      uiState.checkoutOpen = false;
+      uiState.orderSuccess = {
+        ...newOrder,
+        waNotifyUrl
+      };
+      render();
+    }
+
+    function lookupOrderByCode(e) {
+      e.preventDefault();
+      const code = String(uiState.orderLookupQuery || '').trim().replace(/^#/, '').toUpperCase();
+      if (!code) {
+        uiState.orderLookupResult = { notFound: true, query: '' };
+        render();
+        return;
+      }
+      const found = state.orders.find(o => String(o.id).toUpperCase() === code);
+      uiState.orderLookupResult = found ? { order: found } : { notFound: true, query: code };
+      render();
+    }
+
+    function getFilteredProducts() {
+      let list = [...state.products];
+
+      if (uiState.selectedCategory && uiState.selectedCategory !== 'Tümü') {
+        list = list.filter(p => p.category === uiState.selectedCategory);
+      }
+
+      if (uiState.searchQuery && uiState.searchQuery.trim() !== '') {
+        const q = uiState.searchQuery.trim().toLowerCase();
+        list = list.filter(p =>
+          String(p.title).toLowerCase().includes(q) ||
+          String(p.shortDesc).toLowerCase().includes(q) ||
+          String(p.category).toLowerCase().includes(q)
+        );
+      }
+
+      if (uiState.sortBy === 'price-asc') {
+        list.sort((a, b) => (Number(a.price) || 0) - (Number(b.price) || 0));
+      } else if (uiState.sortBy === 'price-desc') {
+        list.sort((a, b) => (Number(b.price) || 0) - (Number(a.price) || 0));
+      }
+
+      return list;
+    }
+
+    function renderNavbar() {
+      const totals = getCartTotals();
+      const isPanel = uiState.activeView === 'panel';
+      const isDark = state.settings.themeMode === 'dark';
+
+      return `
+        <header class="sticky top-0 z-40 backdrop-blur-md bg-cream/90 border-b border-charcoal/10">
+          ${
+            state.settings.showAnnouncement && state.settings.announcementText
+              ? `<div class="bg-sage text-white text-center text-xs sm:text-sm py-2 px-4 font-medium tracking-wide">
+                  ${escapeHtml(state.settings.announcementText)}
+                </div>`
+              : ''
+          }
+          <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-2.5">
+            <a
+              href="#top"
+              onclick="uiState.activeView = 'store'; uiState.mobileMenuOpen = false; render();"
+              class="flex items-center gap-3 group shrink-0"
+            >
+              <img
+                src="${ILAYORA_HD_LOGO_URL}"
+                alt="${escapeHtml(state.settings.siteName)} HD Logo"
+                class="w-12 h-12 sm:w-14 sm:h-14 rounded-full object-cover shadow-sm border-2 border-sage/35 group-hover:scale-105 transition-transform bg-surface"
+              />
+              <div>
+                <div class="font-serif text-2xl sm:text-[28px] font-bold leading-none tracking-tight text-charcoal">
+                  ${escapeHtml(state.settings.siteName)}
+                </div>
+                <div class="text-[11px] sm:text-xs text-muted hidden sm:block mt-0.5">
+                  ${escapeHtml(state.settings.tagline)}
+                </div>
+              </div>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-charcoal/85">
+              <a href="#koleksiyon" onclick="uiState.activeView = 'store'; render();" class="hover:text-sageDark transition-colors">Şölin Çiçekler</a>
+              <a href="#siparis-sorgula" onclick="uiState.activeView = 'store'; render();" class="hover:text-sageDark transition-colors">Sipariş Sorgula</a>
+              <a href="#hakkimizda" onclick="uiState.activeView = 'store'; render();" class="hover:text-sageDark transition-colors">Atölyemiz</a>
+            </nav>
+
+            <div class="flex items-center gap-1.5 sm:gap-2.5">
+              <button
+                type="button"
+                onclick="toggleThemeMode()"
+                aria-label="Açık pembe ve karanlık tema arasında geçiş yap"
+                title="${isDark ? 'Açık Pembe Moda Geç' : 'Karanlık Moda Geç'}"
+                class="px-2.5 sm:px-3.5 py-2.5 rounded-full text-xs sm:text-sm font-semibold border border-charcoal/15 bg-surface text-charcoal hover:border-sage transition-all flex items-center gap-1.5 min-h-[42px]"
+              >
+                ${
+                  isDark
+                    ? '<svg class="w-4 h-4 text-rose shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg><span class="hidden sm:inline">Açık</span>'
+                    : '<svg class="w-4 h-4 text-sageDark shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><span class="hidden sm:inline">Koyu</span>'
+                }
+              </button>
+
+              <button
+                type="button"
+                onclick="togglePanelView()"
+                class="px-3 sm:px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold border transition-all flex items-center gap-1.5 min-h-[42px] ${
+                  isPanel
+                    ? 'bg-charcoal text-cream border-charcoal'
+                    : 'bg-surface text-charcoal border-charcoal/15 hover:border-sage'
+                }"
+              >
+                <span>${isPanel ? 'Vitrine Dön' : 'Site Paneli'}</span>
+              </button>
+
+              <button
+                type="button"
+                onclick="uiState.cartOpen = true; render();"
+                class="btn-primary px-3.5 sm:px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold flex items-center gap-2 shadow-sm min-h-[42px]"
+              >
+                <span>Sepet</span>
+                <span class="bg-white/20 text-white text-xs font-bold px-2 py-0.5 rounded-full">
+                  ${totals.count}
+                </span>
+              </button>
+
+              <button
+                type="button"
+                onclick="uiState.mobileMenuOpen = !uiState.mobileMenuOpen; render();"
+                aria-label="Menüyü aç veya kapat"
+                class="md:hidden p-2.5 rounded-full bg-surface border border-charcoal/15 text-charcoal min-h-[42px] min-w-[42px] flex items-center justify-center"
+              >
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  ${
+                    uiState.mobileMenuOpen
+                      ? '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>'
+                      : '<line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/>'
+                  }
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          ${
+            uiState.mobileMenuOpen
+              ? `<div class="md:hidden bg-surface border-t border-charcoal/10 px-4 py-3 space-y-1 animate-fade-in">
+                  <a href="#koleksiyon" onclick="uiState.activeView = 'store'; uiState.mobileMenuOpen = false; render();" class="block py-2.5 px-3 rounded-xl hover:bg-cream font-medium">Şölin Çiçekler</a>
+                  <a href="#siparis-sorgula" onclick="uiState.activeView = 'store'; uiState.mobileMenuOpen = false; render();" class="block py-2.5 px-3 rounded-xl hover:bg-cream font-medium">Sipariş Sorgula</a>
+                  <a href="#hakkimizda" onclick="uiState.activeView = 'store'; uiState.mobileMenuOpen = false; render();" class="block py-2.5 px-3 rounded-xl hover:bg-cream font-medium">Atölyemiz</a>
+                </div>`
+              : ''
+          }
+        </header>
+      `;
+    }
+
+    function renderHeroSection() {
+      const showcaseA = state.products[0] || DEFAULT_PRODUCTS[0];
+      const showcaseB = state.products[2] || DEFAULT_PRODUCTS[2];
+      const showcaseC = state.products[3] || DEFAULT_PRODUCTS[3];
+      const threshold = Number(state.settings.freeShippingThreshold) || 1000;
+
+      return `
+        <section class="relative overflow-hidden pt-8 pb-14 sm:pt-14 sm:pb-20 px-4 sm:px-6">
+          <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            <div class="lg:col-span-7 space-y-5 text-center lg:text-left animate-fade-in">
+              <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface border border-sage/30 text-sageDark text-xs sm:text-sm font-semibold">
+                <span class="w-2 h-2 rounded-full bg-terracotta"></span>
+                <span>Şölin Teli ile Tek Tek Elde Hazırlanır</span>
+              </div>
+
+              <h1 class="font-serif text-4xl sm:text-5xl lg:text-[56px] font-bold leading-[1.08] tracking-tight text-charcoal">
+                ${escapeHtml(state.settings.heroTitle)}
+              </h1>
+
+              <p class="text-base sm:text-lg text-muted max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                ${escapeHtml(state.settings.heroSubtitle)}
+              </p>
+
+              <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-1">
+                <a
+                  href="#koleksiyon"
+                  class="btn-primary w-full sm:w-auto px-7 py-3.5 rounded-2xl font-semibold text-sm sm:text-base shadow-md inline-flex items-center justify-center gap-2 min-h-[48px]"
+                >
+                  <span>Şölin Çiçekleri Keşfet</span>
+                </a>
+
+                <button
+                  type="button"
+                  onclick="openPanelFromStore()"
+                  class="w-full sm:w-auto px-6 py-3.5 rounded-2xl font-semibold text-sm sm:text-base bg-surface border border-charcoal/15 text-charcoal hover:border-sage transition-colors min-h-[48px]"
+                >
+                  Site Panelini Aç
+                </button>
+              </div>
+
+              <div class="pt-3 grid grid-cols-3 gap-3 max-w-xl mx-auto lg:mx-0 text-left">
+                <div class="bg-surface/90 border border-charcoal/10 rounded-2xl p-3">
+                  <div class="font-serif text-lg sm:text-xl font-bold text-charcoal">700₺ – 2.000₺</div>
+                  <div class="text-[11px] sm:text-xs text-muted">El Yapımı Fiyat Aralığı</div>
+                </div>
+                <div class="bg-surface/90 border border-charcoal/10 rounded-2xl p-3">
+                  <div class="font-serif text-lg sm:text-xl font-bold text-terracotta">${formatPrice(threshold)}+</div>
+                  <div class="text-[11px] sm:text-xs text-muted">Ücretsiz Kargo Limiti</div>
+                </div>
+                <div class="bg-surface/90 border border-charcoal/10 rounded-2xl p-3">
+                  <div class="font-serif text-lg sm:text-xl font-bold text-sageDark">%100 El Emeği</div>
+                  <div class="text-[11px] sm:text-xs text-muted">Solmayan Şölin Teli</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5">
+              <div class="soft-card rounded-[2rem] p-4 sm:p-5 space-y-3.5">
+                <div class="flex items-center gap-3.5 p-3 rounded-3xl bg-cream/90 border border-charcoal/10">
+                  <img
+                    src="${ILAYORA_HD_LOGO_URL}"
+                    alt="${escapeHtml(state.settings.siteName)} HD Marka Logosu"
+                    class="w-16 h-16 sm:w-20 sm:h-20 rounded-full object-cover shrink-0 shadow-sm border border-sage/30"
+                  />
+                  <div class="min-w-0">
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-sageDark">HD Marka Logosu</div>
+                    <div class="font-serif text-xl sm:text-2xl font-bold text-charcoal leading-tight truncate">
+                      ${escapeHtml(state.settings.siteName)}
+                    </div>
+                    <div class="text-xs text-muted truncate">
+                      Küçük dokunuşlar, büyük mutluluklar
+                    </div>
+                  </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3.5">
+                  <button
+                    type="button"
+                    onclick="uiState.detailProductId = '${escapeHtml(showcaseA.id)}'; render();"
+                    class="group relative aspect-square rounded-3xl overflow-hidden bg-surface text-left focus:outline-none focus:ring-2 focus:ring-sage"
+                  >
+                    ${renderProductVisual(showcaseA)}
+                    <div class="absolute inset-x-2.5 bottom-2.5 bg-cream/92 backdrop-blur-xs px-3 py-1.5 rounded-2xl text-xs font-semibold text-charcoal truncate shadow-xs">
+                      ${escapeHtml(showcaseA.title)}
+                    </div>
+                  </button>
+
+                  <button
+                    type="button"
+                    onclick="uiState.detailProductId = '${escapeHtml(showcaseB.id)}'; render();"
+                    class="group relative aspect-square rounded-3xl overflow-hidden bg-surface text-left focus:outline-none focus:ring-2 focus:ring-sage"
+                  >
+                    ${renderProductVisual(showcaseB)}
+                    <div class="absolute inset-x-2.5 bottom-2.5 bg-cream/92 backdrop-blur-xs px-3 py-1.5 rounded-2xl text-xs font-semibold text-charcoal truncate shadow-xs">
+                      ${escapeHtml(showcaseB.title)}
+                    </div>
+                  </button>
+                </div>
+
+                <button
+                  type="button"
+                  onclick="uiState.detailProductId = '${escapeHtml(showcaseC.id)}'; render();"
+                  class="w-full group flex items-center gap-3.5 p-3 rounded-3xl bg-cream/80 border border-charcoal/10 hover:border-sage transition-all text-left"
+                >
+                  <div class="w-16 h-16 rounded-2xl overflow-hidden shrink-0 bg-surface">
+                    ${renderProductVisual(showcaseC)}
+                  </div>
+                  <div class="min-w-0 flex-1">
+                    <div class="text-[11px] font-semibold uppercase tracking-wider text-sageDark">Şölin Buket Koleksiyonu</div>
+                    <div class="font-serif text-lg font-bold text-charcoal truncate">${escapeHtml(showcaseC.title)}</div>
+                    <div class="text-xs text-muted">Fotoğrafları Site Paneli'nden kolayca değiştirebilirsin</div>
+                  </div>
+                  <span class="text-sm font-bold text-sageDark shrink-0">${formatPrice(showcaseC.price)}</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderCatalogSection() {
+      const categories = ['Tümü', 'Buketler', 'Zambak & Lale', 'Aranjmanlar', 'Hediyelik'];
+      const filtered = getFilteredProducts();
+
+      return `
+        <section id="koleksiyon" class="py-12 sm:py-16 px-4 sm:px-6 bg-surface/65 border-y border-charcoal/10">
+          <div class="max-w-6xl mx-auto space-y-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-widest text-sageDark">Koleksiyon</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal mt-1">
+                  El Yapımı Şölin Teli Çiçekler
+                </h2>
+                <p class="text-sm sm:text-base text-muted mt-1">
+                  700 TL ile 2.000 TL arasındaki şölin çiçek tasarımları • ${formatPrice(Number(state.settings.freeShippingThreshold) || 1000)} ve üzeri kargo bedava.
+                </p>
+              </div>
+
+              <div class="flex flex-col sm:flex-row gap-2.5 w-full md:w-auto">
+                <div class="relative flex-1 sm:w-60">
+                  <input
+                    type="search"
+                    value="${escapeHtml(uiState.searchQuery)}"
+                    oninput="uiState.searchQuery = this.value; render();"
+                    placeholder="Zambak, lale, buket ara..."
+                    aria-label="Ürün ara"
+                    class="w-full pl-4 pr-4 py-2.5 rounded-2xl bg-cream border border-charcoal/15 text-sm text-charcoal placeholder:text-muted focus:outline-none focus:border-sage min-h-[44px]"
+                  />
+                </div>
+
+                <select
+                  onchange="uiState.sortBy = this.value; render();"
+                  aria-label="Ürünleri sırala"
+                  class="px-4 py-2.5 rounded-2xl bg-cream border border-charcoal/15 text-sm text-charcoal focus:outline-none focus:border-sage min-h-[44px]"
+                >
+                  <option value="featured" ${uiState.sortBy === 'featured' ? 'selected' : ''}>Öne Çıkanlar</option>
+                  <option value="price-asc" ${uiState.sortBy === 'price-asc' ? 'selected' : ''}>Fiyat: Düşükten Yükseğe</option>
+                  <option value="price-desc" ${uiState.sortBy === 'price-desc' ? 'selected' : ''}>Fiyat: Yüksekten Düşüğe</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2 overflow-x-auto pb-1">
+              ${categories.map(cat => {
+                const active = uiState.selectedCategory === cat;
+                return `
+                  <button
+                    type="button"
+                    onclick="uiState.selectedCategory = '${cat}'; render();"
+                    class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition-all min-h-[40px] ${
+                      active
+                        ? 'btn-primary shadow-xs'
+                        : 'bg-cream text-charcoal/80 border border-charcoal/15 hover:border-sage'
+                    }"
+                  >
+                    ${cat}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            ${
+              filtered.length === 0
+                ? `<div class="soft-card rounded-3xl p-10 text-center space-y-3">
+                    <p class="font-serif text-2xl font-bold text-charcoal">Aradığınız kriterde şölin çiçek bulunamadı</p>
+                    <p class="text-sm text-muted">Filtreleri temizleyerek tüm el yapımı tasarımları görebilirsiniz.</p>
+                    <button
+                      type="button"
+                      onclick="uiState.selectedCategory = 'Tümü'; uiState.searchQuery = ''; render();"
+                      class="btn-primary px-5 py-2.5 rounded-2xl text-sm font-semibold"
+                    >
+                      Tüm Ürünleri Göster
+                    </button>
+                  </div>`
+                : `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    ${filtered.map(product => {
+                      const threshold = Number(state.settings.freeShippingThreshold) || 1000;
+                      const qualifiesFreeShip = (Number(product.price) || 0) >= threshold;
+                      return `
+                        <article class="soft-card rounded-[1.75rem] overflow-hidden flex flex-col group transition-transform duration-200 hover:-translate-y-1">
+                          <div
+                            onclick="uiState.detailProductId = '${escapeHtml(product.id)}'; render();"
+                            class="relative h-60 sm:h-64 cursor-pointer overflow-hidden"
+                          >
+                            ${renderProductVisual(product)}
+                            <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
+                              ${
+                                product.badge
+                                  ? `<span class="px-3 py-1 rounded-full text-xs font-semibold bg-cream/95 text-charcoal shadow-xs">${escapeHtml(product.badge)}</span>`
+                                  : ''
+                              }
+                              ${
+                                qualifiesFreeShip
+                                  ? `<span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-terracotta text-white shadow-xs">Ücretsiz Kargo</span>`
+                                  : ''
+                              }
+                            </div>
+                            ${
+                              !product.stock
+                                ? `<div class="absolute inset-0 bg-charcoal/55 flex items-center justify-center">
+                                    <span class="px-4 py-1.5 rounded-full bg-cream text-charcoal text-xs font-bold uppercase tracking-wider">Stokta Yok</span>
+                                  </div>`
+                                : ''
+                            }
+                          </div>
+
+                          <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+                            <div class="space-y-1.5">
+                              <div class="flex items-center justify-between gap-2 text-xs text-muted font-medium">
+                                <span>${escapeHtml(product.category)}</span>
+                                <span>Şölin Teli</span>
+                              </div>
+                              <h3
+                                onclick="uiState.detailProductId = '${escapeHtml(product.id)}'; render();"
+                                class="font-serif text-2xl font-bold text-charcoal leading-snug cursor-pointer hover:text-sageDark transition-colors"
+                              >
+                                ${escapeHtml(product.title)}
+                              </h3>
+                              <p class="text-sm text-muted line-clamp-2 leading-relaxed">
+                                ${escapeHtml(product.shortDesc)}
+                              </p>
+                            </div>
+
+                            <div class="pt-3 border-t border-charcoal/10 flex items-center justify-between gap-3">
+                              <div>
+                                <div class="text-lg sm:text-xl font-bold text-charcoal">
+                                  ${formatPrice(product.price)}
+                                </div>
+                                <div class="text-[11px] text-muted">
+                                  ${qualifiesFreeShip ? 'Bu ürünle kargo bedava' : `${formatPrice(threshold)}+ kargo bedava`}
+                                </div>
+                              </div>
+
+                              <div class="flex items-center gap-2">
+                                <button
+                                  type="button"
+                                  onclick="uiState.detailProductId = '${escapeHtml(product.id)}'; render();"
+                                  class="px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold bg-cream border border-charcoal/15 text-charcoal hover:border-sage transition-colors min-h-[42px]"
+                                >
+                                  İncele
+                                </button>
+                                <button
+                                  type="button"
+                                  ${product.stock ? `onclick="addToCart('${escapeHtml(product.id)}', 1, false)"` : 'disabled'}
+                                  class="btn-primary px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold disabled:opacity-45 disabled:cursor-not-allowed min-h-[42px]"
+                                >
+                                  Sepete Ekle
+                                </button>
+                              </div>
+                            </div>
+                          </div>
+                        </article>
+                      `;
+                    }).join('')}
+                  </div>`
+            }
+          </div>
+        </section>
+      `;
+    }
+
+    function renderOrderLookupSection() {
+      const res = uiState.orderLookupResult;
+      return `
+        <section id="siparis-sorgula" class="py-10 sm:py-14 px-4 sm:px-6 bg-surface/40 border-b border-charcoal/10">
+          <div class="max-w-4xl mx-auto soft-card rounded-[2rem] p-6 sm:p-8 space-y-4">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-widest text-sageDark">Sipariş Takibi</span>
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-charcoal mt-0.5">
+                  Sipariş Numarası ile Durum Sorgula
+                </h2>
+                <p class="text-xs sm:text-sm text-muted mt-0.5">
+                  Örnek kod: <strong>ILY-1042</strong> veya sipariş sonrası oluşan sipariş kodunu yazın.
+                </p>
+              </div>
+              <form onsubmit="lookupOrderByCode(event)" class="flex gap-2 w-full md:w-auto">
+                <input
+                  type="text"
+                  value="${escapeHtml(uiState.orderLookupQuery)}"
+                  oninput="uiState.orderLookupQuery = this.value;"
+                  placeholder="Örn: ILY-1042"
+                  class="flex-1 md:w-44 px-4 py-2.5 rounded-2xl bg-cream border border-charcoal/15 text-sm text-charcoal min-h-[44px]"
+                />
+                <button type="submit" class="btn-primary px-5 py-2.5 rounded-2xl text-sm font-semibold min-h-[44px] shrink-0">
+                  Sorgula
+                </button>
+              </form>
+            </div>
+
+            ${
+              res
+                ? res.notFound
+                  ? `<div class="p-4 rounded-2xl bg-cream border border-charcoal/10 text-xs sm:text-sm text-muted">
+                      <strong>#${escapeHtml(res.query || '---')}</strong> numaralı kayıt bu tarayıcıda bulunamadı.
+                    </div>`
+                  : `<div class="p-4 rounded-2xl bg-cream border border-sage/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-sm">
+                      <div>
+                        <div class="font-bold text-charcoal">#${escapeHtml(res.order.id)} • ${escapeHtml(res.order.customerName)}</div>
+                        <div class="text-xs text-muted mt-0.5">${escapeHtml(res.order.date)} • Toplam: ${formatPrice(res.order.total)}</div>
+                      </div>
+                      <span class="px-3.5 py-1.5 rounded-full bg-terracotta/15 text-terracotta font-bold text-xs self-start sm:self-auto">
+                        ${escapeHtml(res.order.status)}
+                      </span>
+                    </div>`
+                : ''
+            }
+          </div>
+        </section>
+      `;
+    }
+
+    function renderAboutSection() {
+      return `
+        <section id="hakkimizda" class="py-14 sm:py-20 px-4 sm:px-6">
+          <div class="max-w-5xl mx-auto">
+            <div class="soft-card rounded-[2rem] p-6 sm:p-10 space-y-6">
+              <div class="flex flex-col sm:flex-row sm:items-center gap-5">
+                <img
+                  src="${ILAYORA_HD_LOGO_URL}"
+                  alt="${escapeHtml(state.settings.siteName)} HD Logo"
+                  class="w-20 h-20 sm:w-24 sm:h-24 rounded-full object-cover shrink-0 shadow-md border-2 border-sage/35"
+                />
+                <div class="space-y-2">
+                  <span class="text-xs font-bold uppercase tracking-widest text-sageDark">Atölye Hikâyemiz</span>
+                  <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal">
+                    Her Yaprakta Şölin Teli &amp; El Emeği
+                  </h2>
+                </div>
+              </div>
+              <p class="text-muted text-sm sm:text-base leading-relaxed">
+                ${escapeHtml(state.settings.aboutText)}
+              </p>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+                <div class="p-4 rounded-2xl bg-cream/80 border border-charcoal/10">
+                  <div class="font-serif text-xl font-bold text-charcoal">Elde Şekillendirme</div>
+                  <p class="text-xs text-muted mt-1">Her buket özenle elde sarılır ve form verilir.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-cream/80 border border-charcoal/10">
+                  <div class="font-serif text-xl font-bold text-charcoal">Hediye Hazır</div>
+                  <p class="text-xs text-muted mt-1">Özel günlerde sevdiklerinize naif bir hediye.</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-cream/80 border border-charcoal/10">
+                  <div class="font-serif text-xl font-bold text-charcoal">Kolay Yönetim</div>
+                  <p class="text-xs text-muted mt-1">Görsel, fiyat ve renkleri Site Paneli'nden yönetin.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderFooter() {
+      return `
+        <footer class="mt-auto bg-surface border-t border-charcoal/10 py-8 px-4 sm:px-6">
+          <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-muted">
+            <div class="flex items-center justify-center sm:justify-start gap-3 text-center sm:text-left">
+              <img
+                src="${ILAYORA_HD_LOGO_URL}"
+                alt="${escapeHtml(state.settings.siteName)} Logo"
+                class="w-11 h-11 rounded-full object-cover shrink-0 border border-sage/30"
+              />
+              <div>
+                <span class="font-serif text-xl font-bold text-charcoal">${escapeHtml(state.settings.siteName)}</span>
+                <span class="mx-2">•</span>
+                <span>${escapeHtml(state.settings.tagline)}</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-4">
+              <button
+                type="button"
+                onclick="openPanelFromStore()"
+                class="text-xs font-semibold text-sageDark hover:underline"
+              >
+                Site Paneli
+              </button>
+              <span class="text-xs">© ${new Date().getFullYear()} ${escapeHtml(state.settings.siteName)}</span>
+            </div>
+          </div>
+        </footer>
+      `;
+    }
+
+    function openPanelFromStore() {
+      uiState.activeView = 'panel';
+      uiState.mobileMenuOpen = false;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      render();
+    }
+
+    function togglePanelView() {
+      uiState.activeView = uiState.activeView === 'panel' ? 'store' : 'panel';
+      uiState.mobileMenuOpen = false;
+      render();
+    }
+
+    function unlockPanel(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const pin = String(fd.get('pinInput') || '').trim();
+      if (pin === String(state.settings.panelPin || '').trim()) {
+        uiState.panelUnlocked = true;
+        showToast('Site Paneli kilidi açıldı.');
+      } else {
+        showToast('PIN kodu hatalı.');
+      }
+      render();
+    }
+
+    function renderSitePanel() {
+      if (state.settings.panelPinEnabled && !uiState.panelUnlocked) {
+        return `
+          <section class="max-w-md mx-auto py-16 px-4 sm:px-6 animate-fade-in">
+            <div class="soft-card rounded-[2rem] p-7 space-y-5 text-center">
+              <img
+                src="${ILAYORA_HD_LOGO_URL}"
+                alt="${escapeHtml(state.settings.siteName)} Logo"
+                class="w-16 h-16 rounded-full object-cover mx-auto shadow-sm border border-sage/30"
+              />
+              <div>
+                <h1 class="font-serif text-3xl font-bold text-charcoal">Site Paneli Girişi</h1>
+                <p class="text-sm text-muted mt-1">Yönetim ayarlarına erişmek için PIN kodunu girin.</p>
+              </div>
+              <form onsubmit="unlockPanel(event)" class="space-y-4 text-left">
+                <div>
+                  <label class="block text-xs font-semibold mb-1.5 text-charcoal">Panel PIN Kodu</label>
+                  <input
+                    type="password"
+                    name="pinInput"
+                    required
+                    placeholder="••••"
+                    class="w-full px-4 py-3 rounded-2xl bg-cream border border-charcoal/15 text-sm text-charcoal focus:outline-none focus:border-sage"
+                  />
+                </div>
+                <button type="submit" class="btn-primary w-full py-3 rounded-2xl font-semibold text-sm min-h-[44px]">
+                  Panele Gir
+                </button>
+              </form>
+            </div>
+          </section>
+        `;
+      }
+
+      const tabs = [
+        { id: 'general', label: 'Genel & Kargo' },
+        { id: 'appearance', label: 'Renk & Tema' },
+        { id: 'products', label: `Ürünler (${state.products.length})` },
+        { id: 'orders', label: `Siparişler (${state.orders.length})` }
+      ];
+
+      return `
+        <section class="max-w-6xl mx-auto py-8 sm:py-12 px-4 sm:px-6 space-y-8 animate-fade-in">
+          <div class="p-4 rounded-2xl bg-surface border border-sage/35 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <p class="text-xs sm:text-sm text-charcoal">
+              <strong>Yedek Hatırlatması:</strong> Kendi çiçek fotoğraflarını yükledikten veya ürün/ayar düzenledikten sonra verilerin güvenliği için <strong>Yedeği İndir (JSON)</strong> ile yedek almayı unutma.
+            </p>
+            <button
+              type="button"
+              onclick="exportStoreJson()"
+              class="btn-primary px-4 py-2 rounded-xl text-xs font-semibold shrink-0 self-start sm:self-auto"
+            >
+              Şimdi Yedekle
+            </button>
+          </div>
+
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-widest text-sageDark">Yönetim Merkezi</span>
+              <h1 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal mt-1">
+                ${escapeHtml(state.settings.siteName)} Site Paneli
+              </h1>
+              <p class="text-sm text-muted mt-1">
+                Mağaza metinlerini, 1.000 TL kargo kuralını, açık pembe / karanlık temayı, şölin çiçek görsellerini ve siparişleri buradan yönetin.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button
+                type="button"
+                onclick="exportStoreJson()"
+                class="px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold bg-surface border border-charcoal/15 text-charcoal hover:border-sage min-h-[42px]"
+              >
+                Yedeği İndir (JSON)
+              </button>
+              <button
+                type="button"
+                onclick="resetAllStoreData()"
+                class="px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold bg-cream border border-red-400/40 text-red-700 dark:text-red-300 hover:bg-red-500/10 min-h-[42px]"
+              >
+                Varsayılana Sıfırla
+              </button>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 overflow-x-auto pb-1">
+            ${tabs.map(t => {
+              const active = uiState.panelTab === t.id;
+              return `
+                <button
+                  type="button"
+                  onclick="uiState.panelTab = '${t.id}'; render();"
+                  class="px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all min-h-[42px] ${
+                    active
+                      ? 'btn-primary shadow-xs'
+                      : 'bg-surface text-charcoal/80 border border-charcoal/15 hover:border-sage'
+                  }"
+                >
+                  ${t.label}
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          ${uiState.panelTab === 'general' ? renderGeneralSettingsTab() : ''}
+          ${uiState.panelTab === 'appearance' ? renderAppearanceTab() : ''}
+          ${uiState.panelTab === 'products' ? renderProductsTab() : ''}
+          ${uiState.panelTab === 'orders' ? renderOrdersTab() : ''}
+        </section>
+      `;
+    }
+
+    function renderGeneralSettingsTab() {
+      const s = state.settings;
+      return `
+        <form onsubmit="handleSaveGeneralSettings(event)" class="soft-card rounded-[2rem] p-6 sm:p-8 space-y-6">
+          <h2 class="font-serif text-2xl font-bold text-charcoal">Genel Mağaza, Ödeme &amp; Kargo Ayarları</h2>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold mb-1.5">Site / Marka Adı</label>
+              <input type="text" name="siteName" required value="${escapeHtml(s.siteName)}" class="w-full px-4 py-2.5 rounded-2xl bg-cream border border-charcoal/15 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1.5">Slogan / Alt Başlık</label>
+              <input type="text" name="tagline" required value="${escapeHtml(s.tagline)}" class="w-full px-4 py-2.5 rounded-2xl bg-cream border border-charcoal/15 text-sm" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold mb-1.5">Ana Banner Başlığı</label>
+            <input type="text" name="heroTitle" required value="${escapeHtml(s.heroTitle)}" class="w-full px-4 py-2.5 rounded-2xl bg-cream border border-charcoal/15 text-sm" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold mb-1.5">Ana Banner Açıklaması</label>
+            <textarea name="heroSubtitle" rows="3" class="w-full px-4 py-2.5 rounded-2xl bg-cream border border-charcoal/15 text-sm">${escapeHtml(s.heroSubtitle)}</textarea>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-end">
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-semibold mb-1.5">Üst Duyuru Bandı Metni</label>
+              <input type="text" name="announcementText" value="${escapeHtml(s.announcementText)}" class="w-full px-4 py-2.5 rounded-2xl bg-cream border border-charcoal/15 text-sm" />
+            </div>
+            <label class="flex items-center gap-2.5 p-3 rounded-2xl bg-cream border border-charcoal/15 text-sm font-medium cursor-pointer min-h-[44px]">
+              <input type="checkbox" name="showAnnouncement" ${s.showAnnouncement ? 'checked' : ''} class="w-4 h-4 accent-sage" />
+              <span>Duyuru Bandını Göster</span>
+            </label>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-charcoal/10">
+            <div>
+              <label class="block text-xs font-semibold mb-1.5">Standart Kargo Ücreti (₺)</label>
+              <input type="number" min="0" step="1" name="shippingFee" value="${Number(s.shippingFee) || 150}" class="w-full px-4 py-2.5 rounded-2xl bg-cream border border-charcoal/15 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1.5">Ücretsiz Kargo Sınırı (₺)</label>
+              <input type="number" min="0" step="1" name="freeShippingThreshold" value="${Number(s.freeShippingThreshold) || 1000}" class="w-full px-4 py-2.5 rounded-2xl bg-cream border border-charcoal/15 text-sm" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-charcoal/10">
+            <div>
+              <label class="block text-xs font-semibold mb-1.5">Havale / EFT Alıcı Adı Soyadı</label>
+              <input type="text" name="ibanHolder" value="${escapeHtml(s.ibanHolder || '')}" placeholder="Örn: İlayda Yılmaz" class="w-full px-4 py-2.5 rounded-2xl bg-cream border border-charcoal/15 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1.5">IBAN Numarası</label>
+              <input type="text" name="ibanNumber" value="${escapeHtml(s.ibanNumber || '')}" placeholder="TR..." class="w-full px-4 py-2.5 rounded-2xl bg-cream border border-charcoal/15 text-sm" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-2 border-t border-charcoal/10">
+            <div>
+              <label class="block text-xs font-semibold mb-1.5">Telefon</label>
+              <input type="text" name="phone" value="${escapeHtml(s.phone)}" class="w-full px-4 py-2.5 rounded-2xl bg-cream border border-charcoal/15 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1.5">Sipariş Düşecek WhatsApp (905xxxxxxxxx)</label>
+              <input type="text" name="whatsapp" value="${escapeHtml(s.whatsapp)}" class="w-full px-4 py-2.5 rounded-2xl bg-cream border border-charcoal/15 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1.5">E-posta</label>
+              <input type="email" name="email" value="${escapeHtml(s.email)}" class="w-full px-4 py-2.5 rounded-2xl bg-cream border border-charcoal/15 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1.5">Şehir / Gönderim Bilgisi</label>
+              <input type="text" name="city" value="${escapeHtml(s.city)}" class="w-full px-4 py-2.5 rounded-2xl bg-cream border border-charcoal/15 text-sm" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+            <div>
+              <label class="block text-xs font-semibold mb-1.5">Yayınlanan Site Adresin (İsteğe Bağlı)</label>
+              <input type="url" name="liveSiteUrl" value="${escapeHtml(s.liveSiteUrl || '')}" placeholder="https://ilayora-solin.netlify.app" class="w-full px-4 py-2.5 rounded-2xl bg-cream border border-charcoal/15 text-sm" />
+            </div>
+            <label class="flex items-center gap-2.5 p-3 rounded-2xl bg-cream border border-charcoal/15 text-sm font-medium cursor-pointer self-end min-h-[44px]">
+              <input type="checkbox" name="autoWhatsAppOnOrder" ${s.autoWhatsAppOnOrder !== false ? 'checked' : ''} class="w-4 h-4 accent-sage" />
+              <span>Sipariş Verilince WhatsApp Mesajını Otomatik Aç</span>
+            </label>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold mb-1.5">Atölye Hikâyesi Metni</label>
+            <textarea name="aboutText" rows="3" class="w-full px-4 py-2.5 rounded-2xl bg-cream border border-charcoal/15 text-sm">${escapeHtml(s.aboutText)}</textarea>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-charcoal/10 items-end">
+            <label class="flex items-center gap-2.5 p-3 rounded-2xl bg-cream border border-charcoal/15 text-sm font-medium cursor-pointer min-h-[44px]">
+              <input type="checkbox" name="panelPinEnabled" ${s.panelPinEnabled ? 'checked' : ''} class="w-4 h-4 accent-sage" />
+              <span>Site Paneli PIN Koruması Aktif Olsun</span>
+            </label>
+            <div>
+              <label class="block text-xs font-semibold mb-1.5">Site Paneli PIN Kodu</label>
+              <input type="text" name="panelPin" value="${escapeHtml(s.panelPin || '1234')}" class="w-full px-4 py-2.5 rounded-2xl bg-cream border border-charcoal/15 text-sm" />
+            </div>
+          </div>
+
+          <div class="flex justify-end pt-2">
+            <button type="submit" class="btn-primary px-7 py-3 rounded-2xl font-semibold text-sm shadow-sm min-h-[46px]">
+              Ayarları Kaydet
+            </button>
+          </div>
+        </form>
+      `;
+    }
+
+    function renderAppearanceTab() {
+      const isDark = state.settings.themeMode === 'dark';
+      const c = isDark ? state.settings.darkColors : state.settings.colors;
+
+      return `
+        <div class="soft-card rounded-[2rem] p-6 sm:p-8 space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 class="font-serif text-2xl font-bold text-charcoal">Açık Pembe ve Karanlık Mod Renkleri</h2>
+              <p class="text-sm text-muted">
+                Aktif mod: <strong>${isDark ? 'Karanlık Mod' : 'Açık Pembe Mod'}</strong>. Hazır palet seçebilir veya kendi renklerinizi uygulayabilirsiniz.
+              </p>
+            </div>
+            <button
+              type="button"
+              onclick="toggleThemeMode()"
+              class="px-4 py-2.5 rounded-2xl bg-cream border border-charcoal/15 text-xs font-semibold text-charcoal hover:border-sage self-start sm:self-auto min-h-[42px]"
+            >
+              ${isDark ? 'Açık Pembe Moda Geç' : 'Karanlık Moda Geç'}
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            ${PRESET_PALETTES.map(pal => {
+              const isDarkPal = DARK_PALETTES.some(d => d.id === pal.id);
+              const activeId = isDarkPal ? state.settings.activeDarkPaletteId : state.settings.activePaletteId;
+              const selected = activeId === pal.id && (isDarkPal === isDark);
+              return `
+                <button
+                  type="button"
+                  onclick="applyPresetPalette('${pal.id}')"
+                  class="text-left p-5 rounded-3xl border transition-all ${
+                    selected ? 'border-sage ring-2 ring-sage/30 bg-cream' : 'border-charcoal/10 bg-cream/60 hover:border-sage/50'
+                  }"
+                >
+                  <div class="flex items-center justify-between gap-2 mb-3">
+                    <div class="flex items-center gap-2">
+                      <span class="w-6 h-6 rounded-full border border-black/15" style="background:${pal.colors.bgCream}"></span>
+                      <span class="w-6 h-6 rounded-full border border-black/15" style="background:${pal.colors.primary}"></span>
+                      <span class="w-6 h-6 rounded-full border border-black/15" style="background:${pal.colors.secondary}"></span>
+                      <span class="w-6 h-6 rounded-full border border-black/15" style="background:${pal.colors.accent}"></span>
+                    </div>
+                    <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-surface text-muted font-semibold">
+                      ${isDarkPal ? 'Karanlık' : 'Açık Pembe'}
+                    </span>
+                  </div>
+                  <div class="font-serif text-xl font-bold text-charcoal">${escapeHtml(pal.name)}</div>
+                  <p class="text-xs text-muted mt-1 leading-relaxed">${escapeHtml(pal.desc)}</p>
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          <form onsubmit="handleSaveCustomColors(event)" class="pt-5 border-t border-charcoal/10 space-y-4">
+            <h3 class="font-serif text-xl font-bold text-charcoal">Özel Renk Seçimi (${isDark ? 'Karanlık Mod' : 'Açık Pembe Mod'})</h3>
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+              <div>
+                <label class="block text-xs font-semibold mb-1.5">Ana Zemin</label>
+                <input type="color" name="bgCream" value="${escapeHtml(c.bgCream)}" class="w-full h-11 rounded-xl cursor-pointer bg-transparent" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1.5">Yüzey</label>
+                <input type="color" name="bgSurface" value="${escapeHtml(c.bgSurface)}" class="w-full h-11 rounded-xl cursor-pointer bg-transparent" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1.5">Vurgu (Gül)</label>
+                <input type="color" name="primary" value="${escapeHtml(c.primary)}" class="w-full h-11 rounded-xl cursor-pointer bg-transparent" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1.5">İkinci Pembe</label>
+                <input type="color" name="secondary" value="${escapeHtml(c.secondary)}" class="w-full h-11 rounded-xl cursor-pointer bg-transparent" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1.5">Yaprak Vurgusu</label>
+                <input type="color" name="accent" value="${escapeHtml(c.accent)}" class="w-full h-11 rounded-xl cursor-pointer bg-transparent" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1.5">Yazı Rengi</label>
+                <input type="color" name="text" value="${escapeHtml(c.text)}" class="w-full h-11 rounded-xl cursor-pointer bg-transparent" />
+              </div>
+            </div>
+            <div class="flex justify-end">
+              <button type="submit" class="btn-primary px-6 py-3 rounded-2xl font-semibold text-sm min-h-[44px]">
+                Özel Renkleri Uygula
+              </button>
+            </div>
+          </form>
+        </div>
+      `;
+    }
+
+    function renderProductsTab() {
+      const editing = uiState.editingProductId
+        ? state.products.find(p => p.id === uiState.editingProductId)
+        : null;
+
+      const formProduct = editing || {
+        id: '',
+        title: '',
+        category: 'Buketler',
+        price: 880,
+        stock: true,
+        badge: '',
+        image: SAMPLE_IMAGE_PRESETS[0].url,
+        artTheme: 'blush-peach-arrangement',
+        shortDesc: '',
+        description: '',
+        dimensions: 'Yaklaşık Yükseklik: 32 cm • Çap: 22 cm',
+        careNote: 'Kuru ve doğrudan nem almayan ortamda saklayınız.'
+      };
+
+      return `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <form onsubmit="handleSaveProduct(event)" class="lg:col-span-5 soft-card rounded-[2rem] p-6 space-y-4">
+            <div class="flex items-center justify-between">
+              <h2 class="font-serif text-2xl font-bold text-charcoal">
+                ${editing ? 'Şölin Çiçeği Düzenle' : 'Yeni Şölin Çiçek Ekle'}
+              </h2>
+              ${
+                editing
+                  ? `<button type="button" onclick="uiState.editingProductId = null; render();" class="text-xs font-semibold text-sageDark hover:underline">İptal</button>`
+                  : ''
+              }
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold mb-1">Ürün Adı *</label>
+              <input type="text" name="title" required value="${escapeHtml(formProduct.title)}" placeholder="Örn: Pudra Şölin Zambak Buketi" class="w-full px-3.5 py-2.5 rounded-2xl bg-cream border border-charcoal/15 text-sm" />
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold mb-1">Kategori</label>
+                <select name="category" class="w-full px-3.5 py-2.5 rounded-2xl bg-cream border border-charcoal/15 text-sm">
+                  ${['Buketler', 'Zambak & Lale', 'Aranjmanlar', 'Hediyelik']
+                    .map(c => `<option value="${c}" ${formProduct.category === c ? 'selected' : ''}>${c}</option>`)
+                    .join('')}
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1">Fiyat (₺) *</label>
+                <input type="number" min="1" step="1" name="price" required value="${Number(formProduct.price) || 0}" class="w-full px-3.5 py-2.5 rounded-2xl bg-cream border border-charcoal/15 text-sm" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold mb-1">Etiket (İsteğe Bağlı)</label>
+                <input type="text" name="badge" value="${escapeHtml(formProduct.badge || '')}" placeholder="Örn: Yeni, Favori" class="w-full px-3.5 py-2.5 rounded-2xl bg-cream border border-charcoal/15 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1">Örnek Çizim Stili</label>
+                <select name="artTheme" class="w-full px-3.5 py-2.5 rounded-2xl bg-cream border border-charcoal/15 text-sm">
+                  <option value="blush-peach-arrangement" ${formProduct.artTheme === 'blush-peach-arrangement' ? 'selected' : ''}>Pembe & Şeftali Buket</option>
+                  <option value="blue-lily-clematis-bouquet" ${formProduct.artTheme === 'blue-lily-clematis-bouquet' ? 'selected' : ''}>Mavi Zambak Buket</option>
+                  <option value="lilac-purple-yellow-bouquet" ${formProduct.artTheme === 'lilac-purple-yellow-bouquet' ? 'selected' : ''}>Mor, Lila & Sarı Buket</option>
+                  <option value="ice-blue-white-ribbon-bouquet" ${formProduct.artTheme === 'ice-blue-white-ribbon-bouquet' ? 'selected' : ''}>Buz Mavisi Kurdeleli Buket</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <label class="block text-xs font-semibold">Görsel Bağlantısı (URL) veya Cihazdan Fotoğraf</label>
+              <input
+                id="product-image-url-input"
+                type="text"
+                name="image"
+                value="${escapeHtml(formProduct.image || '')}"
+                placeholder="https://... veya cihazdan fotoğraf seçin"
+                class="w-full px-3.5 py-2.5 rounded-2xl bg-cream border border-charcoal/15 text-sm"
+              />
+              <div class="flex flex-wrap items-center gap-2">
+                <label class="px-3 py-2 rounded-xl bg-cream border border-charcoal/15 text-xs font-semibold cursor-pointer hover:border-sage">
+                  <span>Cihazdan Fotoğraf Yükle</span>
+                  <input type="file" accept="image/*" onchange="handleProductImageFile(event)" class="hidden" />
+                </label>
+                <button
+                  type="button"
+                  onclick="document.getElementById('product-image-url-input').value = ''; showToast('Görsel alanı temizlendi; örnek çizim görünecek.');"
+                  class="px-3 py-2 rounded-xl bg-cream border border-charcoal/15 text-xs font-medium text-muted hover:text-charcoal"
+                >
+                  Örnek Çizim Kullan
+                </button>
+              </div>
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                ${SAMPLE_IMAGE_PRESETS.map(sp => `
+                  <button
+                    type="button"
+                    onclick="document.getElementById('product-image-url-input').value = '${escapeHtml(sp.url)}'; showToast('${escapeHtml(sp.label)} seçildi.');"
+                    class="px-2.5 py-1 rounded-lg bg-cream/90 border border-charcoal/10 text-[11px] font-medium hover:border-sage"
+                  >
+                    ${escapeHtml(sp.label)}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold mb-1">Kısa Açıklama</label>
+              <input type="text" name="shortDesc" value="${escapeHtml(formProduct.shortDesc || '')}" placeholder="Kart üzerinde görünecek kısa özet" class="w-full px-3.5 py-2.5 rounded-2xl bg-cream border border-charcoal/15 text-sm" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold mb-1">Detaylı Açıklama</label>
+              <textarea name="description" rows="2" class="w-full px-3.5 py-2.5 rounded-2xl bg-cream border border-charcoal/15 text-sm">${escapeHtml(formProduct.description || '')}</textarea>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold mb-1">Ölçü Bilgisi</label>
+                <input type="text" name="dimensions" value="${escapeHtml(formProduct.dimensions || '')}" class="w-full px-3.5 py-2.5 rounded-2xl bg-cream border border-charcoal/15 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1">Bakım Notu</label>
+                <input type="text" name="careNote" value="${escapeHtml(formProduct.careNote || '')}" class="w-full px-3.5 py-2.5 rounded-2xl bg-cream border border-charcoal/15 text-sm" />
+              </div>
+            </div>
+
+            <label class="flex items-center gap-2.5 pt-1 text-sm font-medium cursor-pointer">
+              <input type="checkbox" name="stock" ${formProduct.stock !== false ? 'checked' : ''} class="w-4 h-4 accent-sage" />
+              <span>Stokta Mevcut (Satışa Açık)</span>
+            </label>
+
+            <button type="submit" class="btn-primary w-full py-3 rounded-2xl font-semibold text-sm shadow-sm min-h-[46px]">
+              ${editing ? 'Değişiklikleri Kaydet' : 'Ürünü Mağazaya Ekle'}
+            </button>
+          </form>
+
+          <div class="lg:col-span-7 space-y-4">
+            ${state.products.map(p => `
+              <div class="soft-card rounded-3xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="flex items-center gap-4 min-w-0">
+                  <div class="w-20 h-20 rounded-2xl overflow-hidden shrink-0 bg-surface">
+                    ${renderProductVisual(p)}
+                  </div>
+                  <div class="min-w-0">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="font-serif text-xl font-bold text-charcoal truncate">${escapeHtml(p.title)}</span>
+                      <span class="text-xs px-2.5 py-0.5 rounded-full bg-cream text-muted font-medium">${escapeHtml(p.category)}</span>
+                      <span class="text-xs px-2.5 py-0.5 rounded-full font-semibold ${p.stock ? 'bg-terracotta/15 text-terracotta' : 'bg-red-500/15 text-red-600'}">
+                        ${p.stock ? 'Stokta' : 'Tükendi'}
+                      </span>
+                    </div>
+                    <div class="text-sm font-bold text-charcoal mt-1">${formatPrice(p.price)}</div>
+                    <p class="text-xs text-muted truncate mt-0.5">${escapeHtml(p.shortDesc)}</p>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-2 shrink-0 self-end sm:self-center">
+                  <button
+                    type="button"
+                    onclick="uiState.editingProductId = '${escapeHtml(p.id)}'; render();"
+                    class="px-3.5 py-2 rounded-xl bg-cream border border-charcoal/15 text-xs font-semibold hover:border-sage"
+                  >
+                    Düzenle
+                  </button>
+                  <button
+                    type="button"
+                    onclick="deleteProduct('${escapeHtml(p.id)}')"
+                    class="px-3.5 py-2 rounded-xl bg-cream border border-red-400/35 text-xs font-semibold text-red-700 dark:text-red-300 hover:bg-red-500/10"
+                  >
+                    Sil
+                  </button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderOrdersTab() {
+      const statuses = ['Yeni Sipariş', 'Hazırlanıyor', 'Kargoya Verildi', 'Teslim Edildi'];
+
+      return `
+        <div class="space-y-4">
+          <div class="soft-card rounded-3xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h2 class="font-serif text-2xl font-bold text-charcoal">Gelen Siparişler</h2>
+              <p class="text-sm text-muted">Müşteri siparişlerini inceleyebilir ve durumlarını güncelleyebilirsiniz.</p>
+            </div>
+            <div class="text-sm font-semibold text-sageDark">
+              Toplam ${state.orders.length} Sipariş
+            </div>
+          </div>
+
+          ${
+            state.orders.length === 0
+              ? `<div class="soft-card rounded-3xl p-10 text-center text-muted text-sm">Henüz kayıtlı sipariş bulunmuyor.</div>`
+              : state.orders.map(ord => `
+                <div class="soft-card rounded-3xl p-5 sm:p-6 space-y-4">
+                  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-charcoal/10">
+                    <div>
+                      <div class="flex items-center gap-2.5">
+                        <span class="font-bold text-base text-charcoal">#${escapeHtml(ord.id)}</span>
+                        <span class="text-xs text-muted">${escapeHtml(ord.date)}</span>
+                      </div>
+                      <div class="text-sm font-semibold text-charcoal mt-1">
+                        ${escapeHtml(ord.customerName)} • <span class="text-muted font-normal">${escapeHtml(ord.phone)}</span>
+                      </div>
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                      <label class="text-xs font-semibold text-muted">Durum:</label>
+                      <select
+                        onchange="updateOrderStatus('${escapeHtml(ord.id)}', this.value)"
+                        class="px-3 py-2 rounded-xl bg-cream border border-charcoal/15 text-xs font-semibold text-charcoal"
+                      >
+                        ${statuses.map(st => `<option value="${st}" ${ord.status === st ? 'selected' : ''}>${st}</option>`).join('')}
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                    <div class="space-y-1">
+                      <div class="text-xs font-semibold text-muted">Teslimat Adresi &amp; Ödeme</div>
+                      <p class="text-charcoal/90">${escapeHtml(ord.address)}</p>
+                      <p class="text-xs text-muted">Ödeme Yöntemi: <strong>${escapeHtml(ord.paymentMethod)}</strong></p>
+                      ${ord.note ? `<p class="text-xs text-sageDark mt-1">Not: ${escapeHtml(ord.note)}</p>` : ''}
+                    </div>
+
+                    <div class="bg-cream/80 rounded-2xl p-3.5 space-y-2 border border-charcoal/10">
+                      <div class="text-xs font-semibold text-muted">Sipariş Kalemleri</div>
+                      ${(ord.items || []).map(item => `
+                        <div class="flex justify-between text-xs sm:text-sm">
+                          <span>${escapeHtml(item.title)} × ${item.qty}</span>
+                          <span class="font-semibold">${formatPrice((Number(item.price) || 0) * (Number(item.qty) || 1))}</span>
+                        </div>
+                      `).join('')}
+                      <div class="pt-2 border-t border-charcoal/10 flex justify-between text-xs text-muted">
+                        <span>Kargo</span>
+                        <span>${Number(ord.shipping) === 0 ? 'Ücretsiz' : formatPrice(ord.shipping)}</span>
+                      </div>
+                      <div class="flex justify-between font-bold text-sm text-charcoal">
+                        <span>Genel Toplam</span>
+                        <span>${formatPrice(ord.total)}</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              `).join('')
+          }
+        </div>
+      `;
+    }
+
+    function handleSaveGeneralSettings(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      state.settings = {
+        ...state.settings,
+        siteName: String(fd.get('siteName') || 'İlayora').trim(),
+        tagline: String(fd.get('tagline') || 'El Yapımı Şölin Teli Çiçek').trim(),
+        heroTitle: String(fd.get('heroTitle') || '').trim(),
+        heroSubtitle: String(fd.get('heroSubtitle') || '').trim(),
+        announcementText: String(fd.get('announcementText') || '').trim(),
+        showAnnouncement: fd.get('showAnnouncement') === 'on',
+        shippingFee: Math.max(0, Number(fd.get('shippingFee')) || 0),
+        freeShippingThreshold: Math.max(0, Number(fd.get('freeShippingThreshold')) || 0),
+        ibanHolder: String(fd.get('ibanHolder') || '').trim(),
+        ibanNumber: String(fd.get('ibanNumber') || '').trim(),
+        phone: String(fd.get('phone') || '').trim(),
+        whatsapp: String(fd.get('whatsapp') || '').trim(),
+        liveSiteUrl: String(fd.get('liveSiteUrl') || '').trim(),
+        autoWhatsAppOnOrder: fd.get('autoWhatsAppOnOrder') === 'on',
+        email: String(fd.get('email') || '').trim(),
+        city: String(fd.get('city') || '').trim(),
+        aboutText: String(fd.get('aboutText') || '').trim(),
+        panelPinEnabled: fd.get('panelPinEnabled') === 'on',
+        panelPin: String(fd.get('panelPin') || '1234').trim() || '1234'
+      };
+      saveState();
+      showToast('Genel, ödeme ve kargo ayarları kaydedildi.');
+      render();
+    }
+
+    function applyPresetPalette(paletteId) {
+      const pal = PRESET_PALETTES.find(p => p.id === paletteId);
+      if (!pal) return;
+      const isDarkPal = DARK_PALETTES.some(d => d.id === paletteId);
+      if (isDarkPal) {
+        state.settings.activeDarkPaletteId = pal.id;
+        state.settings.darkColors = { ...pal.colors };
+        state.settings.themeMode = 'dark';
+      } else {
+        state.settings.activePaletteId = pal.id;
+        state.settings.colors = { ...pal.colors };
+        state.settings.themeMode = 'light';
+      }
+      saveState();
+      showToast(`"${pal.name}" paleti uygulandı.`);
+      render();
+    }
+
+    function handleSaveCustomColors(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const primary = String(fd.get('primary') || '#C96A85');
+      const isDark = state.settings.themeMode === 'dark';
+      const updated = {
+        ...(isDark ? state.settings.darkColors : state.settings.colors),
+        bgCream: String(fd.get('bgCream') || (isDark ? '#161114' : '#FFF7F9')),
+        bgSurface: String(fd.get('bgSurface') || (isDark ? '#21181D' : '#FDECF1')),
+        bgCard: String(fd.get('bgSurface') || (isDark ? '#2B1F26' : '#F5DCE3')),
+        primary,
+        primaryDark: primary,
+        secondary: String(fd.get('secondary') || (isDark ? '#F0A8BE' : '#E38FA7')),
+        accent: String(fd.get('accent') || (isDark ? '#8FA67E' : '#7D8F69')),
+        text: String(fd.get('text') || (isDark ? '#F4E6EA' : '#2D1F24'))
+      };
+      if (isDark) {
+        state.settings.activeDarkPaletteId = 'custom-dark';
+        state.settings.darkColors = updated;
+      } else {
+        state.settings.activePaletteId = 'custom-light';
+        state.settings.colors = updated;
+      }
+      saveState();
+      showToast('Özel renkler kaydedildi.');
+      render();
+    }
+
+    function handleProductImageFile(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      if (!file.type.startsWith('image/')) {
+        showToast('Lütfen geçerli bir görsel dosyası seçin.');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        const inputEl = document.getElementById('product-image-url-input');
+        if (inputEl && typeof reader.result === 'string') {
+          inputEl.value = reader.result;
+          showToast('Fotoğraf forma yüklendi; kaydetmeyi unutmayın.');
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleSaveProduct(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const title = String(fd.get('title') || '').trim();
+      const price = Math.max(0, Number(fd.get('price')) || 0);
+      if (!title || price <= 0) {
+        showToast('Lütfen geçerli bir ürün adı ve fiyat girin.');
+        return;
+      }
+
+      const productData = {
+        title,
+        category: String(fd.get('category') || 'Buketler'),
+        price,
+        badge: String(fd.get('badge') || '').trim(),
+        artTheme: String(fd.get('artTheme') || 'blush-peach-arrangement'),
+        image: String(fd.get('image') || '').trim(),
+        shortDesc: String(fd.get('shortDesc') || '').trim() || 'Şölin teli ile elde hazırlanan zarif tasarım.',
+        description: String(fd.get('description') || '').trim() || 'Şölin teli kullanılarak elde özenle biçimlendirilmiş kalıcı çiçek aranjmanı.',
+        dimensions: String(fd.get('dimensions') || '').trim() || 'Yaklaşık Yükseklik: 32 cm',
+        careNote: String(fd.get('careNote') || '').trim() || 'Kuru ortamda saklayınız.',
+        stock: fd.get('stock') === 'on'
+      };
+
+      if (uiState.editingProductId) {
+        const idx = state.products.findIndex(p => p.id === uiState.editingProductId);
+        if (idx !== -1) {
+          state.products[idx] = { ...state.products[idx], ...productData };
+          showToast('Ürün güncellendi.');
+        }
+        uiState.editingProductId = null;
+      } else {
+        const newId = 'solin-' + Date.now().toString(36);
+        state.products.unshift({ id: newId, ...productData });
+        showToast('Yeni şölin çiçek ürünü eklendi.');
+      }
+
+      saveState();
+      render();
+    }
+
+    function deleteProduct(productId) {
+      if (state.products.length <= 1) {
+        showToast('Mağazada en az bir ürün kalmalıdır.');
+        return;
+      }
+      state.products = state.products.filter(p => p.id !== productId);
+      state.cart = state.cart.filter(c => c.id !== productId);
+      if (uiState.editingProductId === productId) {
+        uiState.editingProductId = null;
+      }
+      saveState();
+      showToast('Ürün silindi.');
+      render();
+    }
+
+    function updateOrderStatus(orderId, status) {
+      const ord = state.orders.find(o => o.id === orderId);
+      if (!ord) return;
+      ord.status = status;
+      saveState();
+      showToast(`#${orderId} durumu "${status}" olarak güncellendi.`);
+      render();
+    }
+
+    function exportStoreJson() {
+      try {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `ilayora-yedek-${new Date().toISOString().slice(0, 10)}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('Site yedeği JSON olarak indirildi.');
+      } catch (err) {
+        console.error(err);
+        showToast('Yedek indirilirken bir sorun oluştu.');
+      }
+    }
+
+    function resetAllStoreData() {
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch (err) {
+        console.error(err);
+      }
+      state = createInitialState();
+      uiState.editingProductId = null;
+      uiState.selectedCategory = 'Tümü';
+      uiState.searchQuery = '';
+      saveState();
+      showToast('Tüm ayarlar ve ürünler varsayılana döndürüldü.');
+      render();
+    }
+
+    function renderProductDetailModal() {
+      if (!uiState.detailProductId) return '';
+      const product = state.products.find(p => p.id === uiState.detailProductId);
+      if (!product) return '';
+
+      const threshold = Number(state.settings.freeShippingThreshold) || 1000;
+      const qualifiesFreeShip = (Number(product.price) || 0) >= threshold;
+
+      return `
+        <div
+          onclick="if(event.target === this){ uiState.detailProductId = null; render(); }"
+          class="fixed inset-0 z-50 bg-charcoal/55 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto"
+        >
+          <div class="soft-card w-full max-w-3xl rounded-[2rem] overflow-hidden grid grid-cols-1 md:grid-cols-2 animate-fade-in my-auto">
+            <div class="h-72 md:h-auto min-h-[280px] bg-surface">
+              ${renderProductVisual(product)}
+            </div>
+
+            <div class="p-6 sm:p-8 flex flex-col justify-between space-y-5 bg-cream">
+              <div class="space-y-3">
+                <div class="flex items-start justify-between gap-3">
+                  <span class="text-xs font-bold uppercase tracking-wider text-sageDark">${escapeHtml(product.category)}</span>
+                  <button
+                    type="button"
+                    onclick="uiState.detailProductId = null; render();"
+                    aria-label="Kapat"
+                    class="w-9 h-9 rounded-full bg-surface flex items-center justify-center text-charcoal hover:bg-cardBg"
+                  >
+                    ✕
+                  </button>
+                </div>
+
+                <h2 class="font-serif text-3xl font-bold text-charcoal leading-tight">${escapeHtml(product.title)}</h2>
+                <div class="text-2xl font-bold text-charcoal">
+                  ${formatPrice(product.price)}
+                  <span class="block text-xs font-normal text-muted mt-0.5">
+                    ${qualifiesFreeShip ? 'Bu ürünle kargo bedava!' : `${formatPrice(threshold)} ve üzeri kargo bedava`}
+                  </span>
+                </div>
+
+                <p class="text-sm text-muted leading-relaxed">${escapeHtml(product.description)}</p>
+
+                <div class="p-3.5 rounded-2xl bg-surface border border-charcoal/10 text-xs space-y-1.5">
+                  <div><strong class="text-charcoal">Ölçü:</strong> <span class="text-muted">${escapeHtml(product.dimensions)}</span></div>
+                  <div><strong class="text-charcoal">Bakım:</strong> <span class="text-muted">${escapeHtml(product.careNote)}</span></div>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-3 pt-2">
+                <button
+                  type="button"
+                  ${product.stock ? `onclick="addToCart('${escapeHtml(product.id)}', 1, true)"` : 'disabled'}
+                  class="btn-primary flex-1 py-3.5 px-5 rounded-2xl font-semibold text-sm shadow-sm disabled:opacity-45 min-h-[46px]"
+                >
+                  ${product.stock ? 'Sepete Ekle & Sepeti Aç' : 'Stokta Yok'}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCartDrawer() {
+      if (!uiState.cartOpen) return '';
+      const totals = getCartTotals();
+      const progressPct = totals.threshold > 0
+        ? Math.min(100, Math.round((totals.subtotal / totals.threshold) * 100))
+        : 100;
+
+      return `
+        <div
+          onclick="if(event.target === this){ uiState.cartOpen = false; render(); }"
+          class="fixed inset-0 z-50 bg-charcoal/55 backdrop-blur-xs flex justify-end"
+        >
+          <aside class="w-full max-w-md bg-cream h-full shadow-2xl border-l border-charcoal/10 flex flex-col justify-between animate-fade-in">
+            <div class="p-5 sm:p-6 border-b border-charcoal/10 space-y-3">
+              <div class="flex items-center justify-between">
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-charcoal">
+                  Sepetim (${totals.count})
+                </h2>
+                <button
+                  type="button"
+                  onclick="uiState.cartOpen = false; render();"
+                  aria-label="Sepeti kapat"
+                  class="w-10 h-10 rounded-full bg-surface flex items-center justify-center text-charcoal font-bold"
+                >
+                  ✕
+                </button>
+              </div>
+
+              <div class="p-3.5 rounded-2xl bg-surface border border-charcoal/10 space-y-2">
+                <div class="text-xs font-semibold text-charcoal">
+                  ${
+                    totals.subtotal === 0
+                      ? `${formatPrice(totals.threshold)} ve üzeri siparişlerde kargo bedava!`
+                      : totals.freeShipping
+                        ? 'Tebrikler! Ücretsiz kargo hakkı kazandınız.'
+                        : `Ücretsiz kargo için ${formatPrice(totals.remainingForFreeShipping)} daha ekleyin`
+                  }
+                </div>
+                <div class="w-full h-2 rounded-full bg-cream overflow-hidden">
+                  <div class="h-full bg-terracotta transition-all duration-300" style="width:${progressPct}%"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex-1 overflow-y-auto p-5 sm:p-6 space-y-4">
+              ${
+                totals.items.length === 0
+                  ? `<div class="text-center py-14 space-y-3">
+                      <p class="font-serif text-2xl font-bold text-charcoal">Sepetiniz şu an boş</p>
+                      <p class="text-sm text-muted">Naif şölin çiçek buketlerimize göz atabilirsiniz.</p>
+                      <button
+                        type="button"
+                        onclick="uiState.cartOpen = false; render();"
+                        class="btn-primary px-5 py-2.5 rounded-2xl text-sm font-semibold"
+                      >
+                        Çiçeklere Göz At
+                      </button>
+                    </div>`
+                  : totals.items.map(({ product, qty, lineTotal }) => `
+                    <div class="flex gap-3.5 p-3.5 rounded-2xl bg-surface border border-charcoal/10">
+                      <div class="w-20 h-20 rounded-xl overflow-hidden shrink-0 bg-cream">
+                        ${renderProductVisual(product)}
+                      </div>
+                      <div class="flex-1 min-w-0 flex flex-col justify-between">
+                        <div class="flex items-start justify-between gap-2">
+                          <h3 class="font-serif text-lg font-bold text-charcoal leading-tight truncate">${escapeHtml(product.title)}</h3>
+                          <button
+                            type="button"
+                            onclick="removeFromCart('${escapeHtml(product.id)}')"
+                            aria-label="Ürünü kaldır"
+                            class="text-xs text-muted hover:text-red-600 px-1"
+                          >
+                            Sil
+                          </button>
+                        </div>
+
+                        <div class="flex items-center justify-between pt-2">
+                          <div class="inline-flex items-center gap-2 bg-cream border border-charcoal/15 rounded-xl px-2 py-1">
+                            <button
+                              type="button"
+                              onclick="updateCartQty('${escapeHtml(product.id)}', -1)"
+                              class="w-7 h-7 rounded-lg font-bold text-charcoal hover:bg-surface"
+                            >
+                              -
+                            </button>
+                            <span class="text-xs font-bold px-1">${qty}</span>
+                            <button
+                              type="button"
+                              onclick="updateCartQty('${escapeHtml(product.id)}', 1)"
+                              class="w-7 h-7 rounded-lg font-bold text-charcoal hover:bg-surface"
+                            >
+                              +
+                            </button>
+                          </div>
+
+                          <span class="text-sm font-bold text-charcoal">${formatPrice(lineTotal)}</span>
+                        </div>
+                      </div>
+                    </div>
+                  `).join('')
+              }
+            </div>
+
+            ${
+              totals.items.length > 0
+                ? `<div class="p-5 sm:p-6 border-t border-charcoal/10 bg-surface space-y-3">
+                    <div class="flex justify-between text-sm text-muted">
+                      <span>Ara Toplam</span>
+                      <span>${formatPrice(totals.subtotal)}</span>
+                    </div>
+                    <div class="flex justify-between text-sm text-muted">
+                      <span>Kargo</span>
+                      <span class="font-semibold ${totals.freeShipping ? 'text-terracotta' : 'text-charcoal'}">
+                        ${totals.freeShipping ? 'Ücretsiz' : formatPrice(totals.shipping)}
+                      </span>
+                    </div>
+                    <div class="flex justify-between text-base font-bold text-charcoal pt-2 border-t border-charcoal/10">
+                      <span>Toplam</span>
+                      <span class="text-lg">${formatPrice(totals.total)}</span>
+                    </div>
+                    <button
+                      type="button"
+                      onclick="openCheckout()"
+                      class="btn-primary w-full py-3.5 rounded-2xl font-semibold text-sm shadow-md min-h-[48px]"
+                    >
+                      Siparişi Tamamla
+                    </button>
+                  </div>`
+                : ''
+            }
+          </aside>
+        </div>
+      `;
+    }
+
+    function renderCheckoutModal() {
+      if (!uiState.checkoutOpen) return '';
+      const totals = getCartTotals();
+      const ibanHolder = String(state.settings.ibanHolder || '').trim();
+      const ibanNumber = String(state.settings.ibanNumber || '').trim();
+
+      return `
+        <div
+          onclick="if(event.target === this){ uiState.checkoutOpen = false; render(); }"
+          class="fixed inset-0 z-50 bg-charcoal/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto"
+        >
+          <div class="soft-card w-full max-w-xl rounded-[2rem] p-6 sm:p-8 bg-cream space-y-5 animate-fade-in my-auto">
+            <div class="flex items-center justify-between">
+              <div>
+                <h2 class="font-serif text-3xl font-bold text-charcoal">Teslimat &amp; Sipariş</h2>
+                <p class="text-xs sm:text-sm text-muted">Bilgilerinizi girerek şölin çiçek siparişinizi oluşturabilirsiniz.</p>
+              </div>
+              <button
+                type="button"
+                onclick="uiState.checkoutOpen = false; render();"
+                class="w-9 h-9 rounded-full bg-surface flex items-center justify-center font-bold"
+              >
+                ✕
+              </button>
+            </div>
+
+            <form onsubmit="submitOrder(event)" class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div>
+                  <label class="block text-xs font-semibold mb-1">Ad Soyad *</label>
+                  <input type="text" name="customerName" required placeholder="Örn: Zeynep Demir" class="w-full px-4 py-2.5 rounded-2xl bg-surface border border-charcoal/15 text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold mb-1">Telefon *</label>
+                  <input type="tel" name="phone" required placeholder="05xx xxx xx xx" class="w-full px-4 py-2.5 rounded-2xl bg-surface border border-charcoal/15 text-sm" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold mb-1">Teslimat Adresi *</label>
+                <textarea name="address" rows="2" required placeholder="Mahalle, sokak, bina/daire no, ilçe / şehir" class="w-full px-4 py-2.5 rounded-2xl bg-surface border border-charcoal/15 text-sm"></textarea>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold mb-1">Ödeme Tercihi</label>
+                <select name="paymentMethod" class="w-full px-4 py-2.5 rounded-2xl bg-surface border border-charcoal/15 text-sm">
+                  <option value="Kapıda Ödeme">Kapıda Ödeme</option>
+                  <option value="Havale / EFT">Havale / EFT</option>
+                  <option value="Kredi / Banka Kartı">Kredi / Banka Kartı</option>
+                </select>
+              </div>
+
+              ${
+                (ibanHolder || ibanNumber)
+                  ? `<div class="p-3.5 rounded-2xl bg-surface border border-sage/30 text-xs space-y-1">
+                      <div class="font-bold text-charcoal">Havale / EFT Bilgileri</div>
+                      ${ibanHolder ? `<div><span class="text-muted">Alıcı:</span> <strong>${escapeHtml(ibanHolder)}</strong></div>` : ''}
+                      ${ibanNumber ? `<div><span class="text-muted">IBAN:</span> <strong class="select-all">${escapeHtml(ibanNumber)}</strong></div>` : ''}
+                    </div>`
+                  : ''
+              }
+
+              <div>
+                <label class="block text-xs font-semibold mb-1">Hediye veya Sipariş Notu</label>
+                <input type="text" name="note" placeholder="İsteğe bağlı hediye kartı mesajı..." class="w-full px-4 py-2.5 rounded-2xl bg-surface border border-charcoal/15 text-sm" />
+              </div>
+
+              <div class="p-4 rounded-2xl bg-surface border border-charcoal/10 space-y-1.5 text-sm">
+                <div class="flex justify-between text-muted">
+                  <span>Ürün Toplamı</span>
+                  <span>${formatPrice(totals.subtotal)}</span>
+                </div>
+                <div class="flex justify-between text-muted">
+                  <span>Kargo</span>
+                  <span>${totals.freeShipping ? 'Ücretsiz' : formatPrice(totals.shipping)}</span>
+                </div>
+                <div class="flex justify-between font-bold text-base text-charcoal pt-1.5 border-t border-charcoal/10">
+                  <span>Ödenecek Tutar</span>
+                  <span>${formatPrice(totals.total)}</span>
+                </div>
+              </div>
+
+              <button type="submit" class="btn-primary w-full py-3.5 rounded-2xl font-semibold text-sm shadow-md min-h-[48px]">
+                Siparişi Onayla (${formatPrice(totals.total)})
+              </button>
+            </form>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderOrderSuccessModal() {
+      const ord = uiState.orderSuccess;
+      if (!ord) return '';
+
+      return `
+        <div
+          onclick="if(event.target === this){ uiState.orderSuccess = null; render(); }"
+          class="fixed inset-0 z-50 bg-charcoal/60 backdrop-blur-xs flex items-center justify-center p-4"
+        >
+          <div class="soft-card w-full max-w-md rounded-[2rem] p-7 bg-cream text-center space-y-4 animate-fade-in">
+            <div class="w-14 h-14 rounded-full bg-terracotta/20 text-terracotta mx-auto flex items-center justify-center text-2xl font-bold">
+              ✓
+            </div>
+            <h2 class="font-serif text-3xl font-bold text-charcoal">Siparişiniz Alındı!</h2>
+            <p class="text-sm text-muted leading-relaxed">
+              Teşekkür ederiz <strong>${escapeHtml(ord.customerName)}</strong>. Sipariş numaranız <strong>#${escapeHtml(ord.id)}</strong> olarak kaydedildi ve Site Paneli'ne eklendi.
+            </p>
+            <div class="p-4 rounded-2xl bg-surface border border-charcoal/10 text-sm space-y-1">
+              <div class="flex justify-between">
+                <span class="text-muted">Toplam Tutar:</span>
+                <span class="font-bold text-charcoal">${formatPrice(ord.total)}</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-muted">Ödeme Yöntemi:</span>
+                <span class="font-medium text-charcoal">${escapeHtml(ord.paymentMethod)}</span>
+              </div>
+            </div>
+            ${
+              ord.waNotifyUrl
+                ? `<a
+                    href="${escapeHtml(ord.waNotifyUrl)}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn-leaf w-full py-3 rounded-2xl font-semibold text-sm min-h-[44px] flex items-center justify-center gap-2"
+                  >
+                    <span>WhatsApp Sipariş Mesajını Gönder</span>
+                  </a>`
+                : ''
+            }
+            <button
+              type="button"
+              onclick="uiState.orderSuccess = null; render();"
+              class="btn-primary w-full py-3 rounded-2xl font-semibold text-sm min-h-[44px]"
+            >
+              Vitrine Dön
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function render() {
+      applyThemeColors();
+      const root = document.getElementById('app');
+      if (!root) return;
+
+      const bodyContent = uiState.activeView === 'panel'
+        ? renderSitePanel()
+        : `
+            ${renderHeroSection()}
+            ${renderCatalogSection()}
+            ${renderOrderLookupSection()}
+            ${renderAboutSection()}
+          `;
+
+      root.innerHTML = `
+        <div id="top" class="min-h-screen flex flex-col">
+          ${renderNavbar()}
+          <main class="flex-1">
+            ${bodyContent}
+          </main>
+          ${renderFooter()}
+        </div>
+        ${renderProductDetailModal()}
+        ${renderCartDrawer()}
+        ${renderCheckoutModal()}
+        ${renderOrderSuccessModal()}
+        <div id="toast-container"></div>
+      `;
+
+      renderToastOnly();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      render();
+    });
+  </script>
+</body>
+</html>
